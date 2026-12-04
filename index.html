@@ -4,7 +4,7 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;background:#fff8f5;color:#222}
 header{background:#111;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
-.logo{font-weight:900;font-size:26px}.logo span{color:#ff4d8d}header a{color:#fff;text-decoration:none;background:#ff4d8d;padding:10px 18px;border-radius:30px;font-weight:700}
+.logo{font-weight:900;font-size:26px;cursor:pointer;user-select:none}.logo span{color:#ff4d8d}header a{color:#fff;text-decoration:none;background:#ff4d8d;padding:10px 18px;border-radius:30px;font-weight:700}
 .hero{padding:50px 20px;text-align:center;background:#ffe6ef}.hero h1{font-size:40px;line-height:1.05}.hero h1 span{color:#ff4d8d}.hero p{margin:12px auto;max-width:600px;color:#555}
 .btn{display:inline-block;background:#111;color:#fff;padding:13px 24px;border-radius:30px;text-decoration:none;font-weight:800;margin:6px;cursor:pointer;border:0}.btn-pink{background:#ff4d8d}
 section{padding:28px 20px;max-width:1100px;margin:auto}.grid{display:grid;grid-template-columns:1fr;gap:14px}
@@ -17,12 +17,11 @@ footer{background:#111;color:#fff;padding:28px;text-align:center}
 @media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:52px}}
 @media(min-width:900px){.grid{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:64px}}
 </style></head><body>
-<header><div class="logo">LAVISH<span>.</span></div><a href="#book">Book Now</a></header>
+<header><div class="logo" id="secretLogo">LAVISH<span>.</span></div><a href="#book">Book Now</a></header>
 <div class="hero"><h1>Look Lavish.<br><span>Feel Lavish.</span></h1><p>Nairobi's most loved salon for braids, nails, makeup & wigs. Tap any service to see details.</p>
 <a class="btn btn-pink" href="#book">Book Appointment</a><a class="btn" href="https://wa.me/254742672222">WhatsApp Us</a><p style="margin-top:10px;font-size:13px">0742 672 222 | Moi Avenue, Nairobi | Mon-Sat 8am-8pm</p></div>
 
-<section><h2>Our Services - Tap Any One 👇</h2><p style="color:#666">Tap a card to see full details, photos & price.</p><br><div class="grid" id="serviceGrid"></div>
-<div style="margin-top:16px;text-align:center"><button class="btn" onclick="openOwnerLogin()">🔐 Owner - Edit Catalog</button><p style="font-size:12px;color:#888;margin-top:6px">Owner PIN is 2222 - Owner can add new hairstyles, change prices</p></div></section>
+<section><h2>Our Services - Tap Any One 👇</h2><p style="color:#666">Tap a card to see full details & price.</p><br><div class="grid" id="serviceGrid"></div></section>
 
 <section id="book"><h2>Book Appointment</h2><br>
 <label>Your Name</label><input id="name" placeholder="Your Name">
@@ -37,40 +36,36 @@ footer{background:#111;color:#fff;padding:28px;text-align:center}
 <div class="card" style="cursor:default"><p>⭐⭐⭐⭐⭐</p><p>"Booked on WhatsApp in 1 minute."</p><b>- Kevin, CBD</b></div></div>
 <button class="btn" onclick="openRate()">⭐ Rate Us</button></section>
 
-<footer><h3>LAVISH<span style="color:#ff4d8d">.</span></h3><p>Moi Avenue, Nairobi | 0742 672 222</p><p style="font-size:12px;color:#888;margin-top:10px">© 2026 Lavish Salon | Owner Login PIN: 2222 - Change it in code if you want</p></footer>
+<footer><h3>LAVISH<span style="color:#ff4d8d">.</span></h3><p>Moi Avenue, Nairobi | 0742 672 222</p><p style="font-size:12px;color:#888;margin-top:10px">© 2026 Lavish Salon</p></footer>
 
-<!-- SERVICE DETAIL POPUP -->
 <div class="popup" id="detailPopup"><div class="box"><h2 id="dName"></h2><p id="dDesc" style="color:#666;margin:8px 0"></p><div id="dPrice" style="font-size:22px;font-weight:900;color:#ff4d8d"></div><p style="margin:10px 0;font-size:14px">⏱ 1-2 Hours • 💧 Wash Included • 💳 M-Pesa Accepted<br>📍 Moi Avenue, Nairobi</p><button class="btn btn-pink" style="width:100%" onclick="bookFromDetail()">Book This Service →</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('detailPopup')">Close</button></div></div>
 
-<!-- OWNER LOGIN -->
-<div class="popup" id="loginPopup"><div class="box"><h2>Owner Login</h2><p style="color:#666">Enter PIN to edit catalog</p><input id="pinInput" type="password" placeholder="PIN - try 2222"><button class="btn btn-pink" style="width:100%" onclick="checkPin()">Login</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('loginPopup')">Cancel</button></div></div>
+<div class="popup" id="loginPopup"><div class="box"><h2>Owner Access</h2><input id="pinInput" type="password" placeholder="Enter PIN"><button class="btn btn-pink" style="width:100%" onclick="checkPin()">Unlock</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('loginPopup')">Cancel</button></div></div>
 
-<!-- OWNER EDIT PANEL -->
-<div class="popup" id="ownerPopup"><div class="box"><h2>Owner - Edit Catalog</h2><p style="color:#666;font-size:13px">Add new hairstyle, change price, delete old one. It saves automatically on this phone.</p><div id="ownerList"></div><hr style="margin:14px 0"><h3>Add New Service</h3><label>Name</label><input id="newName" placeholder="e.g. Boho Braids"><label>Price (KSh)</label><input id="newPrice" type="number" placeholder="2000"><label>Description</label><input id="newDesc" placeholder="e.g. Trendy, lasts 4 weeks"><button class="btn btn-pink" style="width:100%" onclick="addService()">+ Add Service</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ownerPopup')">Done - Save</button></div></div>
+<div class="popup" id="ownerPopup"><div class="box"><h2>Catalog Editor</h2><p style="color:#666;font-size:13px">Only you see this. Edit and save.</p><div id="ownerList"></div><hr style="margin:14px 0"><h3>Add New Service</h3><label>Name</label><input id="newName" placeholder="e.g. Boho Braids"><label>Price (KSh)</label><input id="newPrice" type="number" placeholder="2000"><label>Description</label><input id="newDesc" placeholder="e.g. Trendy, lasts 4 weeks"><button class="btn btn-pink" style="width:100%" onclick="addService()">+ Add Service</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ownerPopup')">Done</button></div></div>
 
-<!-- RATING POPUP -->
 <div class="popup" id="ratePopup"><div class="box"><h2>⭐ Rate Lavish</h2><div class="stars" id="starRow"><span onclick="setStar(1)">☆</span><span onclick="setStar(2)">☆</span><span onclick="setStar(3)">☆</span><span onclick="setStar(4)">☆</span><span onclick="setStar(5)">☆</span></div><p id="starText" style="text-align:center;font-weight:700">Tap a star</p><textarea id="reviewText" placeholder="What did you love?"></textarea><button class="btn btn-pink" style="width:100%" onclick="sendRating()">Send Rating →</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ratePopup')">Later</button></div></div>
 
 <script>
 var defaultServices=[
 {name:"Knotless Braids",price:1500,desc:"Neat, painless, lasts 4-6 weeks. Wash + blowout included. Most popular in Nairobi."},
-{name:"Wig Install",price:1200,desc:"Frontal, Closure, Revamp. Melted lace, no lifting. Bring your own wig or buy ours."},
-{name:"Nails",price:800,desc:"Acrylics, Gel, Stick-ons + Nail Art. Long lasting, no chipping."},
-{name:"Makeup + Lashes",price:1500,desc:"Soft glam, Bridal, Full glam. Waterproof, lasts all day + lashes."},
+{name:"Wig Install",price:1200,desc:"Frontal, Closure, Revamp. Melted lace, no lifting."},
+{name:"Nails",price:800,desc:"Acrylics, Gel, Stick-ons + Nail Art. Long lasting."},
+{name:"Makeup + Lashes",price:1500,desc:"Soft glam, Bridal, Full glam. Waterproof, lasts all day."},
 {name:"Silk Press",price:1000,desc:"Wash, Treatment, Blowout. Silky straight, no damage."},
 {name:"Bridal Package",price:8000,desc:"Hair + Makeup + Nails for your big day. Trial included."}];
 var services=JSON.parse(localStorage.getItem('lavishServices')||'null')||defaultServices;
-var currentService=null;var myStars=0;
+var currentService=null;var myStars=0;var tapCount=0;var lastTap=0;
 function save(){localStorage.setItem('lavishServices',JSON.stringify(services));}
-function render(){
-var g=document.getElementById('serviceGrid');g.innerHTML='';var sel=document.getElementById('service');sel.innerHTML='';
-services.forEach(function(s,i){g.innerHTML+='<div class="card" onclick="openDetail('+i+')"><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price">From KSh '+s.price.toLocaleString()+'</div><p style="color:#ff4d8d;font-weight:700;margin-top:8px">Tap to view details →</p></div>';sel.innerHTML+='<option>'+s.name+' - KSh '+s.price+'</option>';});
-}
+function render(){var g=document.getElementById('serviceGrid');g.innerHTML='';var sel=document.getElementById('service');sel.innerHTML='';services.forEach(function(s,i){g.innerHTML+='<div class="card" onclick="openDetail('+i+')"><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="price">From KSh '+s.price.toLocaleString()+'</div><p style="color:#ff4d8d;font-weight:700;margin-top:8px">Tap to view details →</p></div>';sel.innerHTML+='<option>'+s.name+' - KSh '+s.price+'</option>';});}
 function openDetail(i){currentService=services[i];document.getElementById('dName').innerText=currentService.name;document.getElementById('dDesc').innerText=currentService.desc;document.getElementById('dPrice').innerText='From KSh '+currentService.price.toLocaleString();document.getElementById('detailPopup').style.display='flex';}
 function bookFromDetail(){closePop('detailPopup');document.getElementById('service').value=currentService.name+' - KSh '+currentService.price;document.getElementById('book').scrollIntoView({behavior:'smooth'});}
 function closePop(id){document.getElementById(id).style.display='none';}
-function openOwnerLogin(){document.getElementById('loginPopup').style.display='flex';}
-function checkPin(){if(document.getElementById('pinInput').value==='2222'){closePop('loginPopup');openOwner();}else{alert('Wrong PIN. Try 2222');}}
+// SECRET: Tap logo 5 times fast to open Owner
+document.getElementById('secretLogo').addEventListener('click',function(){var now=Date.now();if(now-lastTap>1500){tapCount=0;}tapCount++;lastTap=now;if(tapCount>=5){tapCount=0;document.getElementById('loginPopup').style.display='flex';}});
+// ALSO SECRET: Add ?admin to link - https://.../Lavish-Salon/?admin
+if(window.location.search.includes('admin')){setTimeout(function(){document.getElementById('loginPopup').style.display='flex';},500);}
+function checkPin(){if(document.getElementById('pinInput').value==='2222'){closePop('loginPopup');openOwner();}else{alert('Wrong PIN');}}
 function openOwner(){var l=document.getElementById('ownerList');l.innerHTML='';services.forEach(function(s,i){l.innerHTML+='<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin:6px 0"><b>'+s.name+' - KSh '+s.price+'</b><br><input value="'+s.name+'" id="n'+i+'"><input type="number" value="'+s.price+'" id="p'+i+'"><button onclick="saveEdit('+i+')" style="background:#111;color:#fff;padding:8px 12px;border-radius:8px;border:0">Save</button> <button onclick="delService('+i+')" style="background:#ff4d8d;color:#fff;padding:8px 12px;border-radius:8px;border:0">Delete</button></div>';});document.getElementById('ownerPopup').style.display='flex';}
 function saveEdit(i){services[i].name=document.getElementById('n'+i).value;services[i].price=parseInt(document.getElementById('p'+i).value);save();render();alert('Saved!');openOwner();}
 function delService(i){if(confirm('Delete '+services[i].name+'?')){services.splice(i,1);save();render();openOwner();}}
