@@ -9,8 +9,8 @@ header{background:#111;color:#fff;padding:14px 16px;display:flex;justify-content
 .btn{display:inline-block;background:#111;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:800;margin:5px;cursor:pointer;border:0;font-size:14px}.btn-pink{background:#ff4d8d}
 section{padding:22px 14px;max-width:1100px;margin:auto}
 .cat-bar{display:flex;gap:8px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.cat-bar::-webkit-scrollbar{display:none}
-.cat{white-space:nowrap;padding:9px 16px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700;font-size:13px}.cat.active{background:#111;color:#fff;border-color:#111}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{white-space:nowrap;padding:9px 16px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700;font-size:13px;flex-shrink:0}.cat.active{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:200px}
 .card{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05);min-height:130px;display:flex;flex-direction:column;justify-content:space-between}
 .card b{font-size:15px;line-height:1.2}.card p{font-size:12px;color:#666;margin:4px 0;line-height:1.3}
 .price{font-weight:900;color:#ff4d8d;font-size:15px}.tap{font-size:11px;color:#ff4d8d;font-weight:700;margin-top:6px}
@@ -27,20 +27,22 @@ footer{background:#111;color:#fff;padding:24px;text-align:center}
 <div class="hero"><h1>Look Lavish.<br><span>Feel Lavish.</span></h1><p>One stop shop - Hair, Nails, Makeup, Massage, Barber, Spa. Moi Avenue, Nairobi. Open 6am.</p>
 <a class="btn btn-pink" href="#book">Book Appointment</a><a class="btn" href="https://wa.me/254742672222">WhatsApp Us</a><p style="margin-top:8px;font-size:12px">0742 672 222 | Moi Avenue, Sonalux Exhibition, Mezzanine | Mon-Sat 6am-8pm</p></div>
 
-<section><h2 style="font-size:20px">Our Services 👇</h2>
+<section id="servicesSec"><h2 style="font-size:20px">Our Services 👇</h2>
 <div class="cat-bar" id="catBar">
-<button class="cat active" onclick="filterCat('All',this)">All ✨</button>
-<button class="cat" onclick="filterCat('Hair',this)">💇‍♀️ Hair</button>
-<button class="cat" onclick="filterCat('Nails',this)">💅 Nails</button>
-<button class="cat" onclick="filterCat('Manicure & Pedicure',this)">🦶 Mani & Pedi</button>
-<button class="cat" onclick="filterCat('Makeup & Lashes',this)">💄 Makeup & Lashes</button>
-<button class="cat" onclick="filterCat('Massage & Spa',this)">💆 Massage & Spa</button>
-<button class="cat" onclick="filterCat('Facial',this)">🧖 Facial</button>
-<button class="cat" onclick="filterCat('Barber',this)">💈 Barber</button>
-<button class="cat" onclick="filterCat('Waxing & Brows',this)">✨ Waxing & Brows</button>
-<button class="cat" onclick="filterCat('Bridal',this)">👰 Bridal</button>
+<button type="button" class="cat active" onclick="filterCat('All',this)">All ✨</button>
+<button type="button" class="cat" onclick="filterCat('Hair',this)">💇‍♀️ Hair</button>
+<button type="button" class="cat" onclick="filterCat('Nails',this)">💅 Nails</button>
+<button type="button" class="cat" onclick="filterCat('Manicure & Pedicure',this)">🦶 Mani & Pedi</button>
+<button type="button" class="cat" onclick="filterCat('Makeup & Lashes',this)">💄 Makeup & Lashes</button>
+<button type="button" class="cat" onclick="filterCat('Massage & Spa',this)">💆 Massage & Spa</button>
+<button type="button" class="cat" onclick="filterCat('Facial',this)">🧖 Facial</button>
+<button type="button" class="cat" onclick="filterCat('Barber',this)">💈 Barber</button>
+<button type="button" class="cat" onclick="filterCat('Waxing & Brows',this)">✨ Waxing & Brows</button>
+<button type="button" class="cat" onclick="filterCat('Bridal',this)">👰 Bridal</button>
 </div>
-<div class="grid" id="serviceGrid"></div></section>
+<div class="grid" id="serviceGrid"></div>
+<p id="noResult" style="display:none;text-align:center;color:#888;padding:20px">No services in this category yet.</p>
+</section>
 
 <section id="book"><h2 style="font-size:20px">Book Appointment</h2><p style="font-size:13px;color:#666">Pick a time - owner will confirm on WhatsApp if that time is free.</p><br>
 <label>Your Name</label><input id="name" placeholder="Your Name">
@@ -49,9 +51,9 @@ footer{background:#111;color:#fff;padding:24px;text-align:center}
 <label>Appointment Date</label><input id="date" type="date">
 <label>Appointment Time</label><select id="time"><option>6:00 AM</option><option>8:00 AM</option><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option></select>
 <button class="btn btn-pink" style="width:100%" onclick="book()">Book on WhatsApp →</button>
-<p style="font-size:12px;color:#888;margin-top:8px">Owner will reply on WhatsApp to confirm if that time is free. If taken, she will suggest another time.</p></section>
+<p style="font-size:12px;color:#888;margin-top:8px">Owner will reply on WhatsApp to confirm if that time is free.</p></section>
 
-<section><h2 style="font-size:20px">What Clients Say ⭐ 4.9</h2><br><div class="grid">
+<section><h2 style="font-size:20px">What Clients Say ⭐ 4.9</h2><br><div class="grid" style="min-height:auto">
 <div class="card" style="cursor:default"><p>⭐⭐⭐⭐⭐</p><p>"Best braids in Nairobi! Very neat."</p><b>- Mary</b></div>
 <div class="card" style="cursor:default"><p>⭐⭐⭐⭐⭐</p><p>"My wedding makeup was perfect."</p><b>- Faith</b></div></div>
 <button class="btn" onclick="openRate()">⭐ Rate Us</button></section>
@@ -84,19 +86,25 @@ var defaultServices=[
 {name:"Men's Haircut / Barber",price:800,cat:"Barber",emoji:"💈",desc:"Fade, taper, design cuts. Wash included."},
 {name:"Eyebrow Shaping + Waxing",price:500,cat:"Waxing & Brows",emoji:"✨",desc:"Brows, lip, chin waxing. Clean shape."},
 {name:"Bridal Package",price:8000,cat:"Bridal",emoji:"👰",desc:"Hair + Makeup + Nails. Trial included."}];
-var services=JSON.parse(localStorage.getItem('lavishServices')||'null')||defaultServices;
+// FIX: guess category if old data has no category
+function guessCat(name){name=(name||"").toLowerCase();if(name.includes("braid")||name.includes("cornrow")||name.includes("wig")||name.includes("silk")||name.includes("twist")||name.includes("sisterlock")||name.includes("press")||name.includes("hair")) return "Hair";if(name.includes("manicure")||name.includes("pedicure")||name.includes("mani")||name.includes("pedi")) return "Manicure & Pedicure";if(name.includes("nail")||name.includes("tip")||name.includes("overlay")||name.includes("acrylic")||name.includes("gel")&&name.includes("nail")) return "Nails";if(name.includes("makeup")||name.includes("lash")) return "Makeup & Lashes";if(name.includes("massage")||name.includes("spa")) return "Massage & Spa";if(name.includes("facial")) return "Facial";if(name.includes("barber")||name.includes("haircut")||name.includes("men")) return "Barber";if(name.includes("brow")||name.includes("wax")) return "Waxing & Brows";if(name.includes("bridal")||name.includes("wedding")) return "Bridal";return "Hair";}
+var saved=null;try{saved=JSON.parse(localStorage.getItem('lavishServices')||'null');}catch(e){saved=null;}
+// If old saved data has no cat, fix it instead of hiding it
+if(saved && saved.length>0 && !saved[0].cat){saved.forEach(function(s){s.cat=guessCat(s.name);});localStorage.setItem('lavishServices',JSON.stringify(saved));}
+var services=saved||defaultServices;
 var currentService=null;var myStars=0;var tapCount=0;var lastTap=0;var activeCat='All';
 function save(){localStorage.setItem('lavishServices',JSON.stringify(services));}
-function filterCat(c,el){activeCat=c;document.querySelectorAll('.cat').forEach(function(b){b.classList.remove('active');});el.classList.add('active');render();}
-function render(){var g=document.getElementById('serviceGrid');g.innerHTML='';var sel=document.getElementById('service');sel.innerHTML='';services.forEach(function(s,i){sel.innerHTML+='<option>'+s.name+' - KSh '+s.price+'</option>';if(activeCat!=='All' && s.cat!==activeCat) return;g.innerHTML+='<div class="card" onclick="openDetail('+i+')"><div><div class="emoji">'+(s.emoji||'💇‍♀️')+'</div><span class="badge">'+(s.cat||'Hair')+'</span><br><b>'+s.name+'</b><p>'+s.desc+'</p></div><div><div class="price">KSh '+s.price.toLocaleString()+'</div><div class="tap">Tap to view →</div></div></div>';});}
+function getCat(s){return s.cat||guessCat(s.name);}
+function filterCat(c,el){activeCat=c;document.querySelectorAll('.cat').forEach(function(b){b.classList.remove('active');});if(el) el.classList.add('active');render();var sec=document.getElementById('servicesSec');if(sec){sec.scrollIntoView({behavior:'auto',block:'start'});}}
+function render(){var g=document.getElementById('serviceGrid');g.innerHTML='';var sel=document.getElementById('service');sel.innerHTML='';var shown=0;services.forEach(function(s,i){sel.innerHTML+='<option>'+s.name+' - KSh '+s.price+'</option>';if(activeCat!=='All' && getCat(s)!==activeCat) return;shown++;g.innerHTML+='<div class="card" onclick="openDetail('+i+')"><div><div class="emoji">'+(s.emoji||'💇‍♀️')+'</div><span class="badge">'+getCat(s)+'</span><br><b>'+s.name+'</b><p>'+s.desc+'</p></div><div><div class="price">KSh '+s.price.toLocaleString()+'</div><div class="tap">Tap to view →</div></div></div>';});document.getElementById('noResult').style.display=shown===0?'block':'none';}
 function openDetail(i){currentService=services[i];document.getElementById('dEmoji').innerText=currentService.emoji||'💇‍♀️';document.getElementById('dName').innerText=currentService.name;document.getElementById('dDesc').innerText=currentService.desc;document.getElementById('dPrice').innerText='KSh '+currentService.price.toLocaleString();document.getElementById('detailPopup').style.display='flex';}
 function bookFromDetail(){closePop('detailPopup');document.getElementById('service').value=currentService.name+' - KSh '+currentService.price;document.getElementById('book').scrollIntoView({behavior:'smooth'});}
 function closePop(id){document.getElementById(id).style.display='none';}
 document.getElementById('secretLogo').addEventListener('click',function(){var now=Date.now();if(now-lastTap>1500){tapCount=0;}tapCount++;lastTap=now;if(tapCount>=5){tapCount=0;document.getElementById('loginPopup').style.display='flex';}});
 if(window.location.search.includes('admin')){setTimeout(function(){document.getElementById('loginPopup').style.display='flex';},500);}
 function checkPin(){if(document.getElementById('pinInput').value==='2222'){closePop('loginPopup');openOwner();}else{alert('Wrong PIN');}}
-function openOwner(){var l=document.getElementById('ownerList');l.innerHTML='';services.forEach(function(s,i){l.innerHTML+='<div class="owner-card"><b>'+s.name+' - KSh '+s.price+'</b><br><small>'+(s.cat||'')+'</small><input value="'+s.name+'" id="n'+i+'"><input type="number" value="'+s.price+'" id="p'+i+'"><div style="display:flex;gap:8px"><button onclick="saveEdit('+i+')" style="flex:1;background:#111;color:#fff;padding:10px;border-radius:8px;border:0">Save</button><button onclick="delService('+i+')" style="flex:1;background:#ff4d8d;color:#fff;padding:10px;border-radius:8px;border:0">Delete</button></div></div>';});document.getElementById('ownerPopup').style.display='flex';}
-function saveEdit(i){services[i].name=document.getElementById('n'+i).value;services[i].price=parseInt(document.getElementById('p'+i).value);save();render();openOwner();}
+function openOwner(){var l=document.getElementById('ownerList');l.innerHTML='';services.forEach(function(s,i){l.innerHTML+='<div class="owner-card"><b>'+s.name+' - KSh '+s.price+'</b><br><small>'+getCat(s)+'</small><input value="'+s.name+'" id="n'+i+'"><input type="number" value="'+s.price+'" id="p'+i+'"><div style="display:flex;gap:8px"><button onclick="saveEdit('+i+')" style="flex:1;background:#111;color:#fff;padding:10px;border-radius:8px;border:0">Save</button><button onclick="delService('+i+')" style="flex:1;background:#ff4d8d;color:#fff;padding:10px;border-radius:8px;border:0">Delete</button></div></div>';});document.getElementById('ownerPopup').style.display='flex';}
+function saveEdit(i){services[i].name=document.getElementById('n'+i).value;services[i].price=parseInt(document.getElementById('p'+i).value);if(!services[i].cat) services[i].cat=guessCat(services[i].name);save();render();openOwner();}
 function delService(i){if(confirm('Delete '+services[i].name+'?')){services.splice(i,1);save();render();openOwner();}}
 function addService(){var n=document.getElementById('newName').value;var p=document.getElementById('newPrice').value;var d=document.getElementById('newDesc').value;var c=document.getElementById('newCat').value;if(!n||!p){alert('Add name and price');return;}services.push({name:n,price:parseInt(p),cat:c,desc:d||'New service',emoji:'✨'});save();render();openOwner();document.getElementById('newName').value='';document.getElementById('newPrice').value='';document.getElementById('newDesc').value='';}
 function book(){var m="Hi Lavish! I want to book: "+document.getElementById('service').value+" | Name: "+document.getElementById('name').value+" | Phone: "+document.getElementById('phone').value+" | Date: "+document.getElementById('date').value+" | Time: "+document.getElementById('time').value+" | Please confirm if this time is free.";window.open("https://wa.me/254742672222?text="+encodeURIComponent(m));setTimeout(openRate,2000);}
