@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavish Salon | Nairobi - Hair, Nails, Makeup</title>
+<meta name="description" content="Lavish Salon Nairobi - Braids, Nails, Wigs, Makeup. Book on WhatsApp 0742 672 222">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#fff8f5;color:#222;line-height:1.5}
+header{background:#111;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:26px;letter-spacing:1px}.logo span{color:#ff4d8d}
+header a{color:#fff;text-decoration:none;background:#ff4d8d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px}
+.hero{padding:60px 20px;text-align:center;background:linear-gradient(180deg,#ffe6ef,#fff8f5)}
+.hero h1{font-size:42px;line-height:1.05}.hero h1 span{color:#ff4d8d}
+.hero p{margin:14px auto;max-width:600px;color:#555;font-size:17px}
+.badge{display:inline-block;background:#fff;border:1px solid #ffd0de;padding:6px 12px;border-radius:20px;font-size:13px;margin:3px}
+.btn{display:inline-block;background:#111;color:#fff;padding:14px 26px;border-radius:30px;text-decoration:none;font-weight:800;margin:6px;cursor:pointer;border:0}
+.btn-pink{background:#ff4d8d}
+section{padding:32px 20px;max-width:1100px;margin:auto}
+h2{font-size:28px}.sub{color:#666;margin:6px 0 16px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.card h3{font-size:18px}.card p{color:#666;font-size:14px;margin:6px 0}
+.price{font-weight:900;color:#ff4d8d;font-size:19px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery div{height:120px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;text-align:center;padding:10px}
+label{font-size:13px;font-weight:700;color:#555}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0 12px 0;font-size:15px;font-family:inherit}
+footer{background:#111;color:#fff;padding:32px 20px;text-align:center}
+footer a{color:#ff8ab0;text-decoration:none}
+.stars{font-size:32px;cursor:pointer;text-align:center}
+.stars span{padding:4px}
+.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.popup-box{background:#fff;border-radius:20px;padding:24px;max-width:420px;width:100%;text-align:center}
+.faq{background:#fff;border-radius:12px;padding:14px;margin:8px 0}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:52px}.gallery{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:900px){.grid{grid-template-columns:1fr 1fr 1fr}.hero{padding:80px 20px}.hero h1{font-size:64px}}
+</style></head>
+<body>
+<header><div class="logo">LAVISH<span>.</span></div><a href="#book">Book Now</a></header>
+
+<div class="hero">
+<div><span class="badge">⭐ 4.9 - 500+ Happy Clients</span><span class="badge">📍 Moi Avenue, Nairobi</span><span class="badge">📞 0742 672 222</span></div>
+<h1>Look Lavish.<br><span>Feel Lavish.</span></h1>
+<p>Nairobi's most loved salon for braids, nails, makeup & wigs. Walk in beautiful, walk out stunning. No waiting, pro stylists, M-Pesa accepted.</p>
+<a class="btn btn-pink" href="#book">Book Appointment →</a>
+<a class="btn" href="https://wa.me/254742672222">WhatsApp Us</a>
+<p style="margin-top:10px;font-size:13px;color:#888">Open Mon - Sat: 8am - 8pm | Sun: 10am - 6pm</p>
+</div>
+
+<section><h2>Our Services</h2><p class="sub">Best prices in Nairobi. No hidden charges.</p>
+<div class="grid">
+<div class="card"><h3>💇‍♀️ Knotless Braids</h3><p>Neat, painless, lasts 4-6 weeks. Hair wash included.</p><div class="price">From KSh 1,500</div><button class="btn btn-pink" onclick="quickBook('Knotless Braids')">Book This</button></div>
+<div class="card"><h3>💅 Nails + Manicure</h3><p>Acrylics, Gel, Stick-ons, Nail Art.</p><div class="price">From KSh 800</div><button class="btn btn-pink" onclick="quickBook('Nails')">Book This</button></div>
+<div class="card"><h3>💆‍♀️ Wig Install & Styling</h3><p>Frontal, Closure, Revamp, Coloring.</p><div class="price">From KSh 1,200</div><button class="btn btn-pink" onclick="quickBook('Wig Install')">Book This</button></div>
+<div class="card"><h3>💄 Makeup + Lashes</h3><p>Soft glam, Bridal, Full glam, Lashes.</p><div class="price">From KSh 1,500</div><button class="btn btn-pink" onclick="quickBook('Makeup')">Book This</button></div>
+<div class="card"><h3>✨ Silk Press / Natural Hair</h3><p>Wash, Treatment, Blowout, Dreadlocks.</p><div class="price">From KSh 1,000</div><button class="btn btn-pink" onclick="quickBook('Silk Press')">Book This</button></div>
+<div class="card"><h3>👰 Bridal Package</h3><p>Hair + Makeup + Nails. Full day glam.</p><div class="price">KSh 8,000</div><button class="btn btn-pink" onclick="quickBook('Bridal Package')">Book This</button></div>
+</div></section>
+
+<section><h2>Our Work</h2><p class="sub">Real results from real clients in Nairobi.</p>
+<div class="gallery">
+<div style="background:#ff4d8d">Knotless<br>Braids</div><div style="background:#111">Soft<br>Glam</div><div style="background:#ff9ec0">Nails<br>Art</div><div style="background:#7a2ff7">Wig<br>Install</div><div style="background:#ff6b35">Bridal<br>Look</div><div style="background:#00b894">Natural<br>Hair</div>
+</div></section>
+
+<section><h2>What Clients Say</h2><p class="sub">Rated 4.9 / 5 by Nairobi clients.</p>
+<div class="grid">
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"Best braids in Nairobi! No pain, very neat. I will come back."</p><b>- Mary, Kilimani</b></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"My makeup for my wedding was perfect. Lavish is the best."</p><b>- Faith, Westlands</b></div>
+<div class="card"><p>⭐⭐⭐⭐⭐</p><p>"Booked on WhatsApp in 1 minute. No waiting at all."</p><b>- Kevin, CBD</b></div>
+</div>
+<button class="btn" onclick="openRate()">⭐ Rate Us Now</button>
+</section>
+
+<section><h2>Frequently Asked Questions</h2>
+<div class="faq"><b>Do I need to book before coming?</b><p>No, but booking on WhatsApp means no waiting. Your chair is ready.</p></div>
+<div class="faq"><b>Do you accept M-Pesa?</b><p>Yes! We accept M-Pesa, cash and card.</p></div>
+<div class="faq"><b>Where are you located?</b><p>Moi Avenue, Nairobi. Call 0742 672 222 for pin.</p></div>
+</section>
+
+<section id="book"><h2>Book Your Appointment</h2><p class="sub">Fill this, we will WhatsApp you to confirm.</p>
+<label>Your Name</label><input id="name" placeholder="Your Name">
+<label>Your Phone</label><input id="phone" placeholder="Phone e.g. 0712345678">
+<label>Service</label><select id="service"><option>Knotless Braids - KSh 1,500</option><option>Nails - KSh 800</option><option>Wig Install - KSh 1,200</option><option>Makeup - KSh 1,500</option><option>Silk Press - KSh 1,000</option><option>Bridal Package - KSh 8,000</option></select>
+<label>Appointment Date</label><input id="date" type="date">
+<button class="btn btn-pink" style="width:100%" onclick="book()">Book on WhatsApp →</button>
+<p style="font-size:13px;color:#888;margin-top:8px">After booking, please rate us! It helps Lavish grow.</p>
+</section>
+
+<footer><h3 style="font-size:24px">LAVISH<span style="color:#ff4d8d">.</span></h3><p style="margin:10px 0">Moi Avenue, Nairobi | 0742 672 222 | Open Daily</p><p><a href="https://wa.me/254742672222">WhatsApp</a> • Instagram • TikTok</p><p style="margin-top:12px;font-size:12px;color:#888">© 2026 Lavish Salon Nairobi</p></footer>
+
+<!-- RATING POPUP - Shows after 30 seconds -->
+<div class="popup" id="ratePopup"><div class="popup-box">
+<h2>⭐ Rate Lavish Salon</h2><p class="sub">How was our service? Help us improve.</p>
+<div class="stars" id="starRow"><span onclick="setStar(1)">☆</span><span onclick="setStar(2)">☆</span><span onclick="setStar(3)">☆</span><span onclick="setStar(4)">☆</span><span onclick="setStar(5)">☆</span></div>
+<p id="starText" style="font-weight:700">Tap a star</p>
+<textarea id="reviewText" placeholder="Tell us what you loved... e.g. My braids were neat"></textarea>
+<button class="btn btn-pink" style="width:100%" onclick="sendRating()">Send Rating to Lavish →</button>
+<button class="btn" style="width:100%;background:#eee;color:#222" onclick="closeRate()">Maybe Later</button>
+</div></div>
+
+<script>
+var myStars = 0;
+function setStar(n){myStars=n;document.getElementById('starText').innerText = n+" / 5 Stars - Thank you!";var s=document.getElementById('starRow').children;for(var i=0;i<5;i++){s[i].innerText = i<n ? "★" : "☆"; s[i].style.color = i<n ? "#ff4d8d" : "#222";}}
+function openRate(){document.getElementById('ratePopup').style.display='flex';}
+function closeRate(){document.getElementById('ratePopup').style.display='none';}
+// SHOW RATING AFTER 30 SECONDS ON WEBSITE
+setTimeout(function(){openRate();},30000);
+function book(){var m="Hi Lavish! I want to book: "+document.getElementById('service').value+" | Name: "+document.getElementById('name').value+" | Phone: "+document.getElementById('phone').value+" | Appointment Date: "+document.getElementById('date').value;window.open("https://wa.me/254742672222?text="+encodeURIComponent(m));setTimeout(function(){openRate();},2000);}
+function quickBook(s){document.getElementById('service').value=s+" - Book";document.getElementById('book').scrollIntoView({behavior:'smooth'});}
+function sendRating(){var r=document.getElementById('reviewText').value || "No comment";var m="⭐ NEW RATING FOR LAVISH: "+myStars+" / 5 Stars | Review: "+r;window.open("https://wa.me/254742672222?text="+encodeURIComponent(m));closeRate();alert("Thank you! Your rating was sent to Lavish.");}
+</script></body></html>
