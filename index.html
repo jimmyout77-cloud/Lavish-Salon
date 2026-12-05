@@ -1,120 +1,969 @@
 <!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lavish Salon | Nairobi</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;background:#fff8f5;color:#222;overflow-x:hidden}
-header{background:#111;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
-.logo{font-weight:900;font-size:24px;cursor:pointer;user-select:none}.logo span{color:#ff4d8d}
-nav{display:none;gap:14px;font-size:13px;font-weight:700}nav a{color:#fff;text-decoration:none}
-header .book-btn{color:#fff;text-decoration:none;background:#ff4d8d;padding:9px 14px;border-radius:30px;font-weight:800;font-size:13px;white-space:nowrap}
-@media(min-width:800px){nav{display:flex}}
-.hero{position:relative;min-height:400px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;background:url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80') center/cover;padding:40px 16px}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.55),rgba(255,77,141,.45))}
-.hero-in{position:relative;z-index:2;max-width:700px}
-.hero h1{font-size:42px;line-height:1.05}.hero h1 span{color:#ffb3cd}
-.hero p{margin:12px auto;color:#fff;font-size:15px;line-height:1.5}
-.hero-badge{background:#fff;color:#111;display:inline-block;padding:6px 14px;border-radius:30px;font-size:12px;font-weight:800;margin-bottom:12px}
-.btn{display:inline-block;background:#111;color:#fff;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:800;margin:5px;cursor:pointer;border:0;font-size:14px}.btn-pink{background:#ff4d8d}.btn-white{background:#fff;color:#111}
-section{padding:26px 14px;max-width:1100px;margin:auto}
-h2{font-size:22px}.sub{color:#666;font-size:14px;margin:6px 0 14px;line-height:1.5}
-.cat-bar{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}.cat-bar::-webkit-scrollbar{display:none}
-.cat{white-space:nowrap;padding:11px 18px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:700;font-size:13px;flex-shrink:0}.cat.active{background:#111;color:#fff;border-color:#111}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.06);display:flex;flex-direction:column}
-.card img{width:100%;height:110px;object-fit:cover}
-.card-in{padding:12px;display:flex;flex-direction:column;justify-content:space-between;flex:1}
-.card b{font-size:15px;line-height:1.25}.card p{font-size:13.5px;color:#666;margin:5px 0;line-height:1.45}
-.price{font-weight:900;color:#ff4d8d;font-size:16px}.tap{font-size:11px;color:#ff4d8d;font-weight:700;margin-top:6px}
-.badge{font-size:10px;background:#ffe6ef;color:#ff4d8d;padding:3px 8px;border-radius:20px;font-weight:800;display:inline-block;margin-bottom:5px}
-label{font-size:13px;font-weight:700;color:#555}input,select,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px 0;font-size:15px;background:#fff}
-.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.gallery img{width:100%;height:120px;object-fit:cover;border-radius:12px;cursor:pointer}
-.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.review{background:#fff;border:1px solid #eee;border-radius:14px;padding:14px}.review p{font-size:13.5px;line-height:1.5;color:#444;margin:6px 0}
-.about{display:grid;grid-template-columns:1fr;gap:0;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eee}.about img{width:100%;height:200px;object-fit:cover}.about-in{padding:18px}.about-in p{color:#555;line-height:1.6;font-size:14px;margin:8px 0}.about-in li{margin:6px 0 6px 18px;font-size:14px;color:#444}
-footer{background:#111;color:#fff;padding:28px 16px;text-align:center}footer a{color:#ffb3cd;text-decoration:none}footer .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto 16px;text-align:left}footer h4{margin-bottom:8px}footer p,footer li{font-size:13px;color:#ccc;line-height:1.6;list-style:none}
-.popup{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.box{background:#fff;border-radius:18px;padding:20px;max-width:440px;width:100%;max-height:88vh;overflow:auto}
-.stars{font-size:32px;text-align:center}.stars span{cursor:pointer;padding:4px}
-.owner-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.owner-card{border:1px solid #eee;border-radius:12px;padding:12px;background:#fff8f5}
-.date-hint{font-size:11px;color:#888;margin-top:-6px;margin-bottom:10px}
-@media(min-width:700px){.grid{grid-template-columns:1fr 1fr 1fr;gap:16px}.hero h1{font-size:58px}.card img{height:150px}.gallery img{height:170px}.about{grid-template-columns:1fr 1fr}.about img{height:100%}.review-grid{grid-template-columns:1fr 1fr 1fr 1fr}}
-</style></head><body>
-<header><div class="logo" id="secretLogo">LAVISH<span>.</span></div><nav><a href="#servicesSec">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav><a class="book-btn" href="#book">Book Now</a></header>
-<div class="hero"><div class="hero-in"><div class="hero-badge">⭐ 4.9 RATED • MOI AVENUE, NAIROBI</div><h1>Look Lavish.<br><span>Feel Lavish.</span></h1><p>One stop shop - Hair, Nails, Makeup, Massage, Barber, Spa, Bridal. Your Lavish Salon in the heart of Nairobi.</p><a class="btn btn-pink" href="#book">Book Appointment →</a><a class="btn btn-white" href="https://wa.me/254742672222">WhatsApp Us</a><p style="margin-top:10px;font-size:12px">0742 672 222 • Moi Avenue, Sonalux Exhibition, Mezzanine • Mon-Sat 6am-8pm</p></div></div>
-<section id="servicesSec"><h2>Our Services 👇</h2><p class="sub">Tap a category to filter. Tap any service to see details + book it.</p>
-<div class="cat-bar">
-<button type="button" class="cat active" onclick="filterCat('All',this)">All ✨</button>
-<button type="button" class="cat" onclick="filterCat('Hair',this)">💇‍♀️ Hair</button>
-<button type="button" class="cat" onclick="filterCat('Nails',this)">💅 Nails</button>
-<button type="button" class="cat" onclick="filterCat('Manicure & Pedicure',this)">🦶 Mani & Pedi</button>
-<button type="button" class="cat" onclick="filterCat('Makeup & Lashes',this)">💄 Makeup & Lashes</button>
-<button type="button" class="cat" onclick="filterCat('Massage & Spa',this)">💆 Massage & Spa</button>
-<button type="button" class="cat" onclick="filterCat('Facial',this)">🧖 Facial</button>
-<button type="button" class="cat" onclick="filterCat('Barber',this)">💈 Barber</button>
-<button type="button" class="cat" onclick="filterCat('Waxing & Brows',this)">✨ Waxing & Brows</button>
-<button type="button" class="cat" onclick="filterCat('Bridal',this)">👰 Bridal</button>
-</div><div class="grid" id="serviceGrid"></div><p id="noResult" style="display:none;text-align:center;color:#888;padding:20px">No services in this category yet.</p></section>
-<section id="about"><div class="about"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=900&q=80"><div class="about-in"><h2>About Lavish Salon</h2><p>We are Nairobi's one-stop beauty destination on Moi Avenue. Whether you need braids, nails, makeup, a shave, massage or a full bridal glam - we do it all under one roof.</p><ul><li>💇‍♀️ Expert braiders - Knotless, Cornrows, Sisterlocks</li><li>💈 Barber corner - Fades, shaves, design cuts</li><li>💅 Nail studio - Acrylics, Gel, Nail Art</li><li>💆 Spa & Massage - Relax, recharge, glow</li><li>👰 Bridal team - Hair + Makeup + Nails</li></ul><p><b>Hours:</b> Mon-Sat 6am-8pm<br><b>Location:</b> Moi Avenue, Sonalux Exhibition, Mezzanine Floor</p><a class="btn btn-pink" href="#book">Book Now</a></div></div></section>
-<section id="gallery"><h2>Gallery ✨</h2><p class="sub">Hairstyles, nails, makeup & more from Lavish.</p><div class="gallery">
-<img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=80" onclick="openImg(this.src)">
-<img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80" onclick="openImg(this.src)">
-<img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&q=80" onclick="openImg(this.src)">
-<img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=600&q=80" onclick="openImg(this.src)">
-<img src="https://images.unsplash.com/photo-1522338140262-f46f5913618a?w=600&q=80" onclick="openImg(this.src)">
-<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80" onclick="openImg(this.src)">
-</div></section>
-<section id="book"><h2>Book Appointment</h2><p class="sub">Pick a date + time - owner will confirm on WhatsApp if that time is free.</p>
-<label>Your Name</label><input id="name" placeholder="Your Name">
-<label>Your Phone</label><input id="phone" placeholder="0712345678">
-<label>Service</label><select id="service"></select>
-<label>Appointment Date</label><input id="date" type="text" placeholder="e.g. 4 December 2026" inputmode="numeric"><p class="date-hint">Type like: 4 December 2026 - Day first, not Month first</p>
-<label>Appointment Time</label><select id="time"><option>6:00 AM</option><option>8:00 AM</option><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option></select>
-<button class="btn btn-pink" style="width:100%" onclick="book()">Book on WhatsApp →</button></section>
-<section id="reviews"><h2>What Clients Say ⭐ 4.9</h2><p class="sub">Real reviews from real clients.</p><div class="review-grid">
-<div class="review"><p>⭐⭐⭐⭐⭐</p><p>"Best braids in Nairobi! Very neat, no pain. My knotless lasted 6 weeks."</p><b>- Mary W.</b><br><small style="color:#888">Knotless Braids</small></div>
-<div class="review"><p>⭐⭐⭐⭐⭐</p><p>"My wedding makeup was perfect. I cried and it didn't move!"</p><b>- Faith K.</b><br><small style="color:#888">Bridal Package</small></div>
-<div class="review"><p>⭐⭐⭐⭐⭐</p><p>"Best fade in town. Baba is clean, fast and friendly. I come every week."</p><b>- Kevin O.</b><br><small style="color:#888">Barber - Fade + Shave</small></div>
-<div class="review"><p>⭐⭐⭐⭐⭐</p><p>"Pedicure + massage was heaven. I felt like a new person."</p><b>- Sharon A.</b><br><small style="color:#888">Mani + Pedi + Massage</small></div>
-</div><br><button class="btn" onclick="openRate()">⭐ Rate Us</button></section>
-<footer id="contact"><div class="cols"><div><h4>LAVISH<span style="color:#ff4d8d">.</span> SALON</h4><p>Moi Avenue, Sonalux Exhibition, Mezzanine Floor, Nairobi<br>📞 0742 672 222<br>💬 <a href="https://wa.me/254742672222">WhatsApp Us</a></p></div><div><h4>OPENING HOURS</h4><p>Mon - Sat: 6:00 AM - 8:00 PM<br>Sun: Closed<br><br><b>Services:</b> Hair, Nails, Makeup, Lashes, Massage, Spa, Facial, Barber, Waxing, Bridal</p></div></div><p style="font-size:11px;color:#888">© 2026 Lavish Salon • Made in Nairobi</p></footer>
-<div class="popup" id="detailPopup"><div class="box"><img id="dImg" src="" style="width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:10px"><h2 id="dName"></h2><p id="dDesc" style="color:#666;margin:8px 0;line-height:1.5"></p><div id="dPrice" style="font-size:22px;font-weight:900;color:#ff4d8d"></div><p style="margin:10px 0;font-size:13px;line-height:1.6">⏱ 1-2 Hours • 💧 Wash Included • 💳 M-Pesa Accepted<br>📍 Moi Avenue, Nairobi • Mon-Sat 6am-8pm</p><button class="btn btn-pink" style="width:100%" onclick="bookFromDetail()">Book This →</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('detailPopup')">Close</button></div></div>
-<div class="popup" id="imgPopup"><div class="box" style="padding:8px"><img id="bigImg" src="" style="width:100%;border-radius:12px"><button class="btn" style="width:100%;background:#eee;color:#222;margin-top:8px" onclick="closePop('imgPopup')">Close</button></div></div>
-<div class="popup" id="loginPopup"><div class="box"><h2>Owner Access</h2><input id="pinInput" type="password" placeholder="Enter PIN"><button class="btn btn-pink" style="width:100%" onclick="checkPin()">Unlock</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('loginPopup')">Cancel</button></div></div>
-<div class="popup" id="ownerPopup"><div class="box"><h2>Catalog Editor</h2><p style="color:#666;font-size:13px">Only you see this.</p><div id="ownerList" class="owner-grid" style="margin-top:10px"></div><hr style="margin:14px 0"><h3>Add New Service</h3><label>Name</label><input id="newName" placeholder="e.g. Boho Braids"><label>Category</label><select id="newCat"><option>Hair</option><option>Nails</option><option>Manicure & Pedicure</option><option>Makeup & Lashes</option><option>Massage & Spa</option><option>Facial</option><option>Barber</option><option>Waxing & Brows</option><option>Bridal</option></select><label>Price</label><input id="newPrice" type="number" placeholder="2000"><label>Description</label><input id="newDesc" placeholder="e.g. Trendy, lasts 4 weeks"><label>Photo Link (optional)</label><input id="newImg" placeholder="Paste image link"><button class="btn btn-pink" style="width:100%" onclick="addService()">+ Add Service</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ownerPopup')">Done</button></div></div>
-<div class="popup" id="ratePopup"><div class="box"><h2>⭐ Rate Lavish</h2><div class="stars" id="starRow"><span onclick="setStar(1)">☆</span><span onclick="setStar(2)">☆</span><span onclick="setStar(3)">☆</span><span onclick="setStar(4)">☆</span><span onclick="setStar(5)">☆</span></div><p id="starText" style="text-align:center;font-weight:700">Tap a star</p><textarea id="reviewText" placeholder="What did you love?"></textarea><button class="btn btn-pink" style="width:100%" onclick="sendRating()">Send Rating →</button><button class="btn" style="width:100%;background:#eee;color:#222" onclick="closePop('ratePopup')">Later</button></div></div>
-<script>
-function imgFor(cat){if(cat==='Hair') return 'https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600&q=80';if(cat==='Nails') return 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80';if(cat==='Manicure & Pedicure') return 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80';if(cat==='Makeup & Lashes') return 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&q=80';if(cat==='Massage & Spa') return 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80';if(cat==='Facial') return 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&q=80';if(cat==='Barber') return 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80';if(cat==='Waxing & Brows') return 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=600&q=80';if(cat==='Bridal') return 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80';return 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&q=80';}
-var defaultServices=[
-{name:"Knotless Braids",price:1600,cat:"Hair",desc:"Neat, painless, lasts 4-6 weeks. Free undo, wash, treatment."},
-{name:"Cornrows",price:1500,cat:"Hair",desc:"Neat stitch cornrows. Free wash + blowdry."},
-{name:"Microtwists / Sisterlocks",price:3500,cat:"Hair",desc:"Home of micro twists & sisterlocks. Lasts 3 months."},
-{name:"Wig Install",price:1200,cat:"Hair",desc:"Frontal, Closure, Revamp. Melted lace, no lifting."},
-{name:"Silk Press",price:1000,cat:"Hair",desc:"Wash, Treatment, Blowout. Silky straight."},
-{name:"Tips + Gel",price:500,cat:"Nails",desc:"Tips + Gel polish. Long lasting shine."},
-{name:"Overlay / Builder Gel",price:1000,cat:"Nails",desc:"Overlay on natural nails. Strong, no breakage."},
-{name:"Acrylic Full Set + Nail Art",price:1500,cat:"Nails",desc:"Acrylics, Gel, Stick-ons + Custom Nail Art."},
-{name:"Manicure",price:800,cat:"Manicure & Pedicure",desc:"Shaping, cuticle care, massage + polish."},
-{name:"Pedicure",price:1000,cat:"Manicure & Pedicure",desc:"Foot soak, scrub, callus care, massage + polish."},
-{name:"Mani + Pedi Combo",price:1500,cat:"Manicure & Pedicure",desc:"Full hands + feet pamper. Save time."},
-{name:"Makeup + Lashes",price:1200,cat:"Makeup & Lashes",desc:"Soft glam, Bridal, Full glam. Waterproof."},
-{name:"Individual Lashes",price:1000,cat:"Makeup & Lashes",desc:"Classic / Hybrid / Volume. Lasts 2-3 weeks."},
-{name:"Full Body Massage",price:2500,cat:"Massage & Spa",desc:"Swedish / Deep Tissue. 60 mins. Relieves stress."},
-{name:"Head Spa / Hair Wash Spa",price:1500,cat:"Massage & Spa",desc:"Herbal wash, scalp massage, hot towel. Very relaxing."},
-{name:"Facial Treatment",price:2000,cat:"Facial",desc:"Deep cleanse, scrub, mask, massage. Glowing skin."},
-{name:"Men's Haircut / Barber",price:800,cat:"Barber",desc:"Fade, taper, design cuts, shave. Wash included."},
-{name:"Eyebrow Shaping + Waxing",price:500,cat:"Waxing & Brows",desc:"Brows, lip, chin waxing. Clean shape."},
-{name:"Bridal Package",price:8000,cat:"Bridal",desc:"Hair + Makeup + Nails. Trial included."}];
-defaultServices.forEach(function(s){s.img=imgFor(s.cat);});
-var saved=null;try{saved=JSON.parse(localStorage.getItem('lavishServicesV3')||'null');}catch(e){saved=null;}
-if(!saved || saved.length < 10){saved=defaultServices;localStorage.setItem('lavishServicesV3',JSON.stringify(saved));}
-saved.forEach(function(s){if(!s.img) s.img=imgFor(s.cat);});
-var services=saved;var currentService=null;var myStars=0;var tapCount=0;var lastTap=0;var activeCat='All';
-function save(){localStorage.setItem('lavishServicesV3',JSON.stringify(services));}
-function filterCat(c,el){activeCat=c;document.querySelectorAll('.cat').forEach(function(b){b.classList.remove('active');});if(el) el.classList.add('active');render();}
-function render(){var g=document.getElementById('serviceGrid');var sel=document.getElementById('service');sel.innerHTML='';var shown=0;var html='';services.forEach(function(s,i){sel.innerHTML+='<option>'+s.name+' - KSh '+s.price+'</option>';if(activeCat!=='All' && s.cat!==activeCat) return;shown++;html+='<div class="card" onclick="openDetail('+i+')"><img src="'+(s.img||imgFor(s.cat))+'"><div class="card-in"><div><span class="badge">'+(s.cat||'Hair')+'</span><br><b>'+s.name+'</b><p>'+s.desc+'</p></div><div><div class="price">KSh '+s.price.toLocaleString()+'</div><div class="tap">Tap to view →</div></div></div></div>';});g.innerHTML=html;document.getElementById('noResult').style.display=(shown===0?'block':'none');}
-function openDetail(i){currentService=services[i];document.getElementById('dImg').src=currentService.img||imgFor(currentService.cat);document.getElementById('dName').innerText=currentService.name;document.getElementById('dDesc').innerText=currentService.desc;document.getElementById('dPrice').innerText='KSh '+currentService.price.toLocaleString();document.getElementById('detailPopup').style.display='flex';}
-function openImg(src){document.getElementById('bigImg').src=src;document.getElementById('imgPopup').style.display='flex';}
-function bookFromDetail(){closePop('detailPopup');document.getElementById('service').value=currentService.name+' - KSh '+currentService.price;document.getElementById('book').scrollIntoView({behavior:'smooth'});}
-function closePop(id){document.getElementById(id).style.display='none';}
-document.getElementById('secretLogo').addEventListener('click',function(){var now=Date.now();if(now-lastTap>1500){tapCount=0;}tapCount++;lastTap=now;if(tapCount>=5){tapCount=0;document.getElementById('loginPopup').style.display='flex';}});
-if(window.location.search.includes('admin')){setTimeout(function(){document.getElementById('loginPopup').style.display='flex';},500);}
-function checkPin(){if(document.getElementById('pinInput').value==='2222'){closePop('loginPopup');openOwner();}else{alert('Wrong PIN');}}
-function openOwne
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e7a4bd">
+<meta name="description" content="Lavish Grooming Hub — Look Lavish. Feel Lavish.">
+<title>LAVISH. | Look Lavish. Feel Lavish.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>:root {
+  --pink: #e7a4bd;
+  --pink-dark: #c66f91;
+  --pink-light: #fff0f5;
+  --black: #171317;
+  --white: #ffffff;
+  --grey: #777078;
+  --background: #fffafd;
+  --border: #f0dce5;
+  --shadow: 0 12px 35px rgba(65, 25, 45, .08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--background);
+  color: var(--black);
+  line-height: 1.6;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+
+.topbar {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 9px 15px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+header {
+  background: rgba(255,255,255,.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+}
+
+.logo span {
+  color: var(--pink-dark);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav-links a:hover {
+  color: var(--pink-dark);
+}
+
+.nav-button, .primary-button {
+  background: var(--black);
+  color: white;
+  border: 0;
+  padding: 13px 21px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.nav-button:hover, .primary-button:hover {
+  background: var(--pink-dark);
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 25px;
+}
+
+.hero {
+  min-height: 540px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 45px;
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.hero-label, .section-label {
+  color: var(--pink-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 7vw, 76px);
+  line-height: 1.06;
+  margin: 17px 0;
+}
+
+.hero h1 span {
+  color: var(--pink-dark);
+  font-style: italic;
+}
+
+.hero p {
+  color: var(--grey);
+  max-width: 470px;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.hero-image {
+  min-height: 390px;
+  border-radius: 180px 180px 8px 8px;
+  background:
+    linear-gradient(135deg, rgba(35,15,25,.08), rgba(35,15,25,.2)),
+    url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=85')
+    center/cover;
+  box-shadow: var(--shadow);
+}
+
+.hero-note {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 28px;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+.hero-note strong {
+  color: var(--black);
+}
+
+.section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px, 5vw, 48px);
+  margin-top: 9px;
+}
+
+.section-heading p {
+  color: var(--grey);
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 27px 18px;
+  text-align: center;
+  border-radius: 7px;
+  transition: .2s;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: var(--pink);
+}
+
+.category-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: var(--pink-light);
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  font-size: 23px;
+}
+
+.category-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.category-card p {
+  color: var(--grey);
+  font-size: 12px;
+}
+
+.catalogue-section {
+  background: var(--pink-light);
+}
+
+.catalogue-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.filter-button {
+  border: 1px solid var(--border);
+  background: white;
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filter-button.active,
+.filter-button:hover {
+  background: var(--black);
+  color: white;
+  border-color: var(--black);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 23px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.service-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+}
+
+.service-card p {
+  color: var(--grey);
+  font-size: 12px;
+  flex: 1;
+}
+
+.service-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 13px;
+}
+
+.service-price {
+  font-weight: 800;
+  color: var(--pink-dark);
+  font-size: 15px;
+}
+
+.book-small {
+  border: 0;
+  background: var(--black);
+  color: white;
+  padding: 9px 13px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.book-small:hover {
+  background: var(--pink-dark);
+}
+
+.empty-message {
+  grid-column: 1/-1;
+  text-align: center;
+  color: var(--grey);
+  padding: 30px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-image {
+  min-height: 390px;
+  border-radius: 7px;
+  background: url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1000&q=85') center/cover;
+}
+
+.about-copy h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  line-height: 1.15;
+  margin: 12px 0 20px;
+}
+
+.about-copy p {
+  color: var(--grey);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.contact-section {
+  background: var(--black);
+  color: white;
+}
+
+.contact-section .section-heading p {
+  color: #c5bac1;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.contact-card {
+  border: 1px solid #453943;
+  padding: 27px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.contact-card .category-icon {
+  background: #33242e;
+}
+
+.contact-card h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 8px;
+}
+
+.contact-card p {
+  color: #c5bac1;
+  font-size: 13px;
+}
+
+.contact-card a {
+  color: var(--pink);
+}
+
+footer {
+  background: #100d10;
+  color: #c5bac1;
+  padding: 25px 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+footer strong {
+  color: white;
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 2px;
+}
+
+.admin-panel {
+  display: none;
+  background: white;
+  border: 2px solid var(--pink-dark);
+  padding: 25px;
+  border-radius: 8px;
+  margin: 25px auto;
+  box-shadow: var(--shadow);
+}
+
+.admin-panel.visible {
+  display: block;
+}
+
+.admin-panel h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 15px;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.admin-form input, .admin-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: white;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-list {
+  margin-top: 20px;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.delete-button {
+  background: #a92e4f;
+  color: white;
+  border: 0;
+  border-radius: 3px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+@media(max-width: 800px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-image {
+    min-height: 330px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 520px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+  .hero-image {
+    min-height: 270px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">YOUR BEAUTY. YOUR STYLE. YOUR LAVISH EXPERIENCE.</div>
+
+<header>
+  <div class="container nav">
+    <div class="logo" id="lavishLogo" title="LAVISH.">LAVISH<span>.</span></div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#services">SERVICES</a>
+      <a href="#about">ABOUT</a>
+      <a href="#contact">CONTACT</a>
+      <a href="#services" class="nav-button">EXPLORE SERVICES</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="container hero" id="home">
+    <div>
+      <div class="hero-label">WELCOME TO LAVISH</div>
+      <h1>Look Lavish.<br><span>Feel Lavish.</span></h1>
+      <p>
+        Your beauty, grooming and self-care experience starts here.
+        Discover services designed to help you look and feel your best.
+      </p>
+      <a href="#services" class="primary-button">DISCOVER OUR SERVICES</a>
+
+      <div class="hero-note">
+        <span>✦</span>
+        <span><strong>Beauty meets confidence.</strong><br>Make every visit feel special.</span>
+      </div>
+    </div>
+
+    <div class="hero-image" role="img" aria-label="Salon interior"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section-heading">
+      <div class="section-label">WHAT WE OFFER</div>
+      <h2>Discover Your Lavish Experience</h2>
+      <p>Explore our range of beauty and grooming services.</p>
+    </div>
+
+    <div class="categories">
+      <a class="category-card" href="#services" data-filter-link="Hair">
+        <div class="category-icon">✂️</div>
+        <h3>Hair</h3>
+        <p>Styles, treatments and more</p>
+      </a>
+
+      <a class="category-card" href="#services" data-filter-link="Nails">
+        <div class="category-icon">💅</div>
+        <h3>Nails</h3>
+        <p>Care and beautiful finishes</p>
+      </a>
+
+      <a class="category-card" href="#services" data-filter-link="Beauty">
+        <div class="category-icon">✨</div>
+        <h3>Beauty</h3>
+        <p>Feel refreshed and confident</p>
+      </a>
+
+      <a class="category-card" href="#services" data-filter-link="Grooming">
+        <div class="category-icon">🪞</div>
+        <h3>Grooming</h3>
+        <p>Personal care and grooming</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section catalogue-section" id="services">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">THE LAVISH CATALOGUE</div>
+        <h2>Our Services & Prices</h2>
+        <p>Find the service that fits your style.</p>
+      </div>
+
+      <div class="catalogue-controls" id="catalogueFilters">
+        <button class="filter-button active" data-filter="All">All Services</button>
+        <button class="filter-button" data-filter="Hair">Hair</button>
+        <button class="filter-button" data-filter="Nails">Nails</button>
+        <button class="filter-button" data-filter="Beauty">Beauty</button>
+        <button class="filter-button" data-filter="Grooming">Grooming</button>
+      </div>
+
+      <div class="service-grid" id="serviceGrid">
+        <p class="empty-message">Loading services...</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="about">
+    <div class="about-grid">
+      <div class="about-image" role="img" aria-label="Beauty salon"></div>
+
+      <div class="about-copy">
+        <div class="section-label">ABOUT LAVISH</div>
+        <h2>More Than A Look. It's A Feeling.</h2>
+        <p>
+          At Lavish, beauty and grooming are about more than appearance.
+          They're about confidence, self-expression and taking time for yourself.
+        </p>
+        <p>
+          Explore our catalogue and find the services that make your
+          personal style feel unmistakably yours.
+        </p>
+        <a href="#services" class="primary-button">EXPLORE THE CATALOGUE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <div class="section-label">GET IN TOUCH</div>
+        <h2>Let's Make You Feel Lavish</h2>
+        <p>Contact us to ask about services and appointments.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="category-icon">📍</div>
+          <h3>Visit Us</h3>
+          <p>Sonalux House, Moi Avenue<br>Nairobi, Kenya</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="category-icon">📞</div>
+          <h3>Call Us</h3>
+          <p><a href="tel:+254742672222">+254 742 672 222</a></p>
+        </div>
+
+        <div class="contact-card">
+          <div class="category-icon">💬</div>
+          <h3>WhatsApp</h3>
+          <p><a href="https://wa.me/254742672222" target="_blank" rel="noopener">Chat with Lavish</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container admin-panel" id="adminPanel">
+    <h2>Lavish Catalogue Editor</h2>
+    <p>Add, edit and remove catalogue services. Changes are saved in this browser.</p>
+
+    <form id="serviceForm" class="admin-form">
+      <input type="hidden" id="editId">
+      <input type="text" id="serviceName" placeholder="Service name" required>
+      <select id="serviceCategory" required>
+        <option value="Hair">Hair</option>
+        <option value="Nails">Nails</option>
+        <option value="Beauty">Beauty</option>
+        <option value="Grooming">Grooming</option>
+      </select>
+      <input type="text" id="servicePrice" placeholder="Price (e.g. KSh 1,000)" required>
+      <input type="text" id="serviceDescription" placeholder="Short description">
+      <div class="admin-actions">
+        <button class="primary-button" type="submit" id="saveService">ADD SERVICE</button>
+        <button class="filter-button" type="button" id="cancelEdit">CLEAR</button>
+      </div>
+    </form>
+
+    <div class="admin-list" id="adminList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>LAVISH.</strong>
+    <p>Look Lavish. Feel Lavish. © <span id="year"></span></p>
+  </div>
+  </footer><script>
+const defaultServices = [
+  {id:1, name:"Haircut & Styling", category:"Hair", price:"KSh 1,000", description:"Professional haircut and styling."},
+  {id:2, name:"Hair Wash", category:"Hair", price:"KSh 500", description:"A refreshing hair wash."},
+  {id:3, name:"Hair Treatment", category:"Hair", price:"KSh 1,500", description:"Hair care and treatment."},
+  {id:4, name:"Braiding", category:"Hair", price:"KSh 2,000", description:"Beautiful braided hairstyles."},
+  {id:5, name:"Manicure", category:"Nails", price:"KSh 800", description:"Nail shaping and care."},
+  {id:6, name:"Pedicure", category:"Nails", price:"KSh 1,000", description:"Foot and nail care."},
+  {id:7, name:"Gel Polish", category:"Nails", price:"KSh 1,500", description:"A polished gel finish."},
+  {id:8, name:"Facial", category:"Beauty", price:"KSh 2,000", description:"A refreshing facial treatment."},
+  {id:9, name:"Makeup", category:"Beauty", price:"KSh 2,500", description:"Makeup for your special occasion."},
+  {id:10, name:"Eyebrow Shaping", category:"Beauty", price:"KSh 500", description:"Professional eyebrow shaping."},
+  {id:11, name:"Beard Trim", category:"Grooming", price:"KSh 500", description:"Neat and professional beard trim."},
+  {id:12, name:"Men's Haircut", category:"Grooming", price:"KSh 700", description:"A clean, fresh haircut."}
+];
+
+let services = loadServices();
+let activeFilter = "All";
+
+function loadServices() {
+  try {
+    const saved = localStorage.getItem("lavishServices");
+    return saved ? JSON.parse(saved) : defaultServices;
+  } catch (error) {
+    return defaultServices;
+  }
+}
+
+function saveServices() {
+  localStorage.setItem("lavishServices", JSON.stringify(services));
+}
+
+function renderServices() {
+  const grid = document.getElementById("serviceGrid");
+
+  const filtered = activeFilter === "All"
+    ? services
+    : services.filter(service => service.category === activeFilter);
+
+  if (!filtered.length) {
+    grid.innerHTML = '<p class="empty-message">No services in this category yet.</p>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(service => `
+    <article class="service-card">
+      <div class="section-label">${escapeHTML(service.category)}</div>
+      <h3>${escapeHTML(service.name)}</h3>
+      <p>${escapeHTML(service.description || "")}</p>
+      <div class="service-bottom">
+        <span class="service-price">${escapeHTML(service.price)}</span>
+        <a class="book-small"
+           href="https://wa.me/254742672222?text=${encodeURIComponent("Hello Lavish, I would like to ask about " + service.name)}"
+           target="_blank" rel="noopener">ENQUIRE</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
+}
+
+function setFilter(category) {
+  activeFilter = category;
+
+  document.querySelectorAll(".filter-button[data-filter]").forEach(button => {
+    button.classList.toggle("active", button.dataset.filter === category);
+  });
+
+  renderServices();
+}
+
+document.getElementById("catalogueFilters").addEventListener("click", event => {
+  const button = event.target.closest("[data-filter]");
+  if (button) setFilter(button.dataset.filter);
+});
+
+document.querySelectorAll("[data-filter-link]").forEach(link => {
+  link.addEventListener("click", () => {
+    setFilter(link.dataset.filterLink);
+  });
+});
+
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderServices();// Hidden editor: click the LAVISH logo five times.
+let logoClicks = 0;
+let logoClickTimer;
+
+document.getElementById("lavishLogo").addEventListener("click", () => {
+  logoClicks++;
+
+  clearTimeout(logoClickTimer);
+  logoClickTimer = setTimeout(() => {
+    logoClicks = 0;
+  }, 2000);
+
+  if (logoClicks >= 5) {
+    logoClicks = 0;
+    const panel = document.getElementById("adminPanel");
+    panel.classList.toggle("visible");
+
+    if (panel.classList.contains("visible")) {
+      renderAdminList();
+      panel.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+});
+
+const serviceForm = document.getElementById("serviceForm");
+
+serviceForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const editId = document.getElementById("editId").value;
+  const name = document.getElementById("serviceName").value.trim();
+  const category = document.getElementById("serviceCategory").value;
+  const price = document.getElementById("servicePrice").value.trim();
+  const description = document.getElementById("serviceDescription").value.trim();
+
+  if (!name || !price) {
+    alert("Please enter a service name and price.");
+    return;
+  }
+
+  if (editId) {
+    services = services.map(service =>
+      service.id === Number(editId)
+        ? { ...service, name, category, price, description }
+        : service
+    );
+  } else {
+    services.push({
+      id: Date.now(),
+      name,
+      category,
+      price,
+      description
+    });
+  }
+
+  saveServices();
+  renderServices();
+  renderAdminList();
+  serviceForm.reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("saveService").textContent = "ADD SERVICE";
+});
+
+function renderAdminList() {
+  const list = document.getElementById("adminList");
+
+  if (!services.length) {
+    list.innerHTML = "<p>No services added yet.</p>";
+    return;
+  }
+
+  list.innerHTML = services.map(service => `
+    <div class="admin-item">
+      <div>
+        <strong>${escapeHTML(service.name)}</strong><br>
+        ${escapeHTML(service.category)} · ${escapeHTML(service.price)}
+      </div>
+      <div class="admin-actions">
+        <button class="filter-button" type="button"
+          onclick="editService(${service.id})">EDIT</button>
+        <button class="delete-button" type="button"
+          onclick="deleteService(${service.id})">DELETE</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editService(id) {
+  const service = services.find(item => item.id === id);
+  if (!service) return;
+
+  document.getElementById("editId").value = service.id;
+  document.getElementById("serviceName").value = service.name;
+  document.getElementById("serviceCategory").value = service.category;
+  document.getElementById("servicePrice").value = service.price;
+  document.getElementById("serviceDescription").value = service.description;
+  document.getElementById("saveService").textContent = "SAVE CHANGES";
+
+  document.getElementById("serviceForm").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function deleteService(id) {
+  if (!confirm("Are you sure you want to delete this service?")) return;
+
+  services = services.filter(service => service.id !== id);
+  saveServices();
+  renderServices();
+  renderAdminList();
+}
+
+document.getElementById("cancelEdit").addEventListener("click", () => {
+  serviceForm.reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("saveService").textContent = "ADD SERVICE";
+});
+
+// Initial catalogue editor display.
+renderAdminList();
+
+</script>
+</body>
+</html>
