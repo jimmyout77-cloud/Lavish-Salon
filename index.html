@@ -54,143 +54,87 @@ footer{background:#000;color:#fff;padding:24px 4% 12px}
 .modal.open{display:grid}
 .modal-box{background:#fff;border-radius:14px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
 .modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:11px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-.admin-row{display:grid;grid-template-columns:1fr 90px 36px 36px;gap:6px;align-items:center;background:#f9f9f9;padding:8px;border-radius:8px;margin-bottom:6px;font-size:13px}
-.admin-row input{padding:7px!important;margin:0!important}
-.admin-row img{width:36px;height:36px;object-fit:cover;border-radius:6px}
+#adminModal{padding:0;background:#f6f2e7}
+#adminModal .modal-box{max-width:680px;width:100%;height:100%;max-height:100%;border-radius:0;padding:0;background:#f6f2e7}
+.admin-header{position:sticky;top:0;background:#000;color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.admin-header h3{font-size:19px}
+.admin-header span{font-size:12px;background:#d4af37;color:#000;padding:4px 10px;border-radius:20px;font-weight:800}
+.admin-header button{background:#fff;color:#000;padding:8px 12px;border-radius:20px;font-weight:700;font-size:13px}
+.admin-body{padding:16px}
+.admin-note{background:#fff8dd;border:1px solid #e8d9a8;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5;color:#555;margin-bottom:16px}
+.edit-card{background:#fff;border:1px solid #e8d9a8;border-radius:16px;padding:14px;margin-bottom:14px}
+.edit-top{display:flex;gap:14px}
+.edit-top img{width:110px;height:110px;object-fit:cover;border-radius:12px;flex-shrink:0}
+.edit-fields{flex:1;min-width:0}
+.edit-fields label{font-size:11px;font-weight:800;color:#999;text-transform:uppercase}
+.edit-fields input{width:100%;padding:12px!important;margin:4px 0 10px!important;border:1.5px solid #eee!important;border-radius:10px!important;font-size:15px!important}
+.edit-actions{display:flex;gap:8px;margin-top:4px}
+.edit-actions button{flex:1;padding:11px 8px;border-radius:10px;font-size:13px;font-weight:700}
+.btn-photo{background:#fff3c4}.btn-pop-on{background:#f3d67a}.btn-pop-off{background:#f1f1f1}.btn-del{background:#ffe8e8;color:#c00}
+.add-box{background:#fff;border:2px dashed #d4af37;border-radius:16px;padding:16px;margin-top:20px}
+.add-box h3{font-size:18px;margin-bottom:10px}
+.add-box input{width:100%;padding:14px!important;margin:0 0 10px!important;border:1.5px solid #eee!important;border-radius:10px!important;font-size:15px!important}
+.admin-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #ddd;padding:12px 16px;display:flex;gap:8px}
+.admin-footer button{flex:1;padding:14px;border-radius:12px;font-weight:800;font-size:14px}
+.picker-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.picker-tabs button{white-space:nowrap;padding:9px 14px;border-radius:20px;background:#eee;font-weight:700;font-size:13px}
+.picker-tabs button.on{background:#000;color:#f2d67c}
+.picker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.picker-grid img{width:100%;height:110px;object-fit:cover;border-radius:10px}
 @media(max-width:820px){.links{display:none}.links.open{display:flex;position:absolute;top:66px;left:0;right:0;background:#000;flex-direction:column;padding:16px;text-align:center}.hamburger{display:block}.grid{grid-template-columns:repeat(2,1fr)}.train{grid-template-columns:1fr}.hero-img{width:100%;opacity:.45}.hero::after{background:linear-gradient(90deg,#000 20%,#00000088)}.hero-text h1{font-size:36px}.foot{flex-direction:column}}
 </style>
 </head>
 <body>
-
 <nav>
-  <div class="logo" id="secretLogo" title="Lavish"><div class="logo-mark">✂️</div><div><b>LAVISH<br>GROOMING HUB</b><br><small>SALONS</small></div></div>
-  <div class="links" id="links"><a href="#" class="active">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#training">Training</a><a href="#contact">Contact</a></div>
-  <button class="btn-gold" onclick="bookWhatsApp('General Booking')">💬 Book on WhatsApp</button>
-  <button class="hamburger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+<div class="logo" id="secretLogo"><div class="logo-mark">✂️</div><div><b>LAVISH<br>GROOMING HUB</b><br><small>SALONS</small></div></div>
+<div class="links" id="links"><a href="#" class="active">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#training">Training</a><a href="#contact">Contact</a></div>
+<button class="btn-gold" onclick="bookWhatsApp('General Booking')">💬 Book on WhatsApp</button>
+<button class="hamburger" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
 </nav>
-
 <header class="hero">
-  <div class="hero-text">
-    <h1>WE SPEAK QUALITY</h1>
-    <p>Premium hair, nails, makeup & training — tailored to you.</p>
-    <p style="font-size:13px">📍 Tom Mboya Street, El-Roi Plaza, Nairobi CBD</p>
-    <div class="hero-btns"><button class="btn-gold" onclick="bookWhatsApp('General Booking')">💬 Book on WhatsApp</button><button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button></div>
-  </div>
-  <img class="hero-img" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=900&q=80">
-</header>
-
-<div class="wrap" id="services"><h2>Service Catalogue</h2><p class="sub">Premium grooming & beauty services — transparent pricing</p><div class="grid" id="serviceGrid"></div></div>
+<div class="hero-text"><h1>WE SPEAK QUALITY</h1><p>Premium hair, nails, makeup & training — tailored to you.</p><p style="font-size:13px">📍 Tom Mboya Street, El-Roi Plaza, Nairobi CBD</p><div class="hero-btns"><button class="btn-gold" onclick="bookWhatsApp('General Booking')">💬 Book on WhatsApp</button><button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">View Services</button></div></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=900&q=80">
+                                                                                                                                                                                                                                                                                                                  </header><div class="wrap" id="services"><h2>Service Catalogue</h2><p class="sub">Premium grooming & beauty services — transparent pricing</p><div class="grid" id="serviceGrid"></div></div>
 <div class="wrap" id="gallery"><h2>Gallery</h2><p class="sub">Explore our work</p><div class="gallery"><button class="arrow" onclick="scrollGal(-1)">‹</button><div class="g-track" id="gTrack"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&q=80"><img src="https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=80"></div><button class="arrow" onclick="scrollGal(1)">›</button></div></div>
-
-<!-- TRAINING IS ALSO A SECRET TRIGGER - CLICK "Training" 3 TIMES -->
 <div class="wrap" id="training"><h2 id="secretTraining">Training</h2><p class="sub">Learn with us — professional courses</p><div class="train"><div class="t-card"><div style="font-size:28px">🎓</div><h3>Nails Training</h3><p>Master manicure, acrylics & nail art.</p><button onclick="openCourse('Nails Training')">View Course Details</button></div><div class="t-card"><div style="font-size:28px">🎓</div><h3>Hair Braiding Course</h3><p>Learn box braids, twists & protective styles.</p><button onclick="openCourse('Hair Braiding Course')">View Course Details</button></div><div class="t-card"><div style="font-size:28px">🎓</div><h3>Makeup & Lashes Course</h3><p>Glam makeup, lash application & beauty basics.</p><button onclick="openCourse('Makeup & Lashes Course')">View Course Details</button></div></div></div>
-
 <footer id="contact"><div class="foot"><div><b>📍 Visit Us</b><br>El-Roi Plaza, Tom Mboya Street, Nairobi CBD</div><div><b>📞 Contact</b><br>0742 672 222<br>📸 @lavish_grooming_hub_salons</div><div><b>🕒 Hours</b><br>Mon-Sat: 8am – 7pm<br>Sun: 10am – 5pm</div></div><div class="copy">© 2026 LAVISH GROOMING HUB SALONS. All rights reserved.</div></footer>
-
 <div class="modal" id="modal"><div class="modal-box"><h3 id="modalTitle">Book Service</h3><input id="custName" placeholder="Your Name"><input id="custDate" type="date"><select id="custTime"><option>Morning (8am - 12pm)</option><option>Afternoon (12pm - 4pm)</option><option>Evening (4pm - 7pm)</option></select><button class="btn-gold" style="width:100%;padding:12px" onclick="sendBooking()">Confirm on WhatsApp →</button><button style="width:100%;background:none;padding:10px" onclick="closeModal()">Cancel</button></div></div>
-
-<div class="modal" id="adminModal"><div class="modal-box" style="max-width:620px">
-  <div id="adminLogin">
-    <h3>🔒 Staff Only</h3><p style="font-size:13px;color:#666">Enter admin password to edit catalogue</p>
-    <input id="adminPass" type="password" placeholder="Password">
-    <button class="btn-gold" style="width:100%;padding:12px" onclick="checkAdmin()">Unlock Editor</button>
-    <button style="width:100%;background:none;padding:10px" onclick="closeAdmin()">Cancel</button>
-    <p id="adminError" style="color:red;font-size:13px;display:none">Wrong password</p>
-  </div>
-  <div id="adminPanel" style="display:none">
-    <h3>✏️ Catalogue Editor</h3><p style="font-size:12px;color:#666">Changes save on THIS device instantly. Click Export to make them permanent for everyone.</p>
-    <div id="adminList" style="margin:12px 0"></div>
-    <h4 style="margin-top:10px">+ Add New Service</h4>
-    <input id="newName" placeholder="Service name e.g. Knotless Braids">
-    <input id="newPrice" placeholder="Price e.g. KES 2000/-">
-    <input id="newImg" placeholder="Image link (paste Unsplash / your photo link)">
-    <label style="font-size:13px"><input type="checkbox" id="newPopular" style="width:auto"> Most Popular badge</label>
-    <button class="btn-gold" style="width:100%;padding:11px;margin-top:8px" onclick="addService()">+ Add Service</button>
-    <div style="display:flex;gap:8px;margin-top:12px">
-      <button onclick="exportServices()" style="flex:1;background:#000;color:#fff;padding:11px;border-radius:8px">📋 Export Code</button>
-      <button onclick="resetServices()" style="flex:1;background:#ffe6e6;padding:11px;border-radius:8px">Reset</button>
-      <button onclick="closeAdmin()" style="flex:1;background:#eee;padding:11px;border-radius:8px">Close</button>
-    </div>
-    <textarea id="exportBox" style="display:none;height:120px" readonly></textarea>
-  </div>
+<div class="modal" id="adminModal"><div class="modal-box">
+<div id="adminLogin" style="padding:28px 20px"><h3 style="font-size:22px">🔒 Staff Only</h3><p style="font-size:14px;color:#666;margin:8px 0 14px">Enter admin password to edit catalogue</p><input id="adminPass" type="password" placeholder="Password" inputmode="numeric" style="padding:15px;font-size:16px"><button class="btn-gold" style="width:100%;padding:15px;font-size:16px" onclick="checkAdmin()">Unlock Editor</button><button style="width:100%;background:none;padding:12px" onclick="closeAdmin()">Cancel</button><p id="adminError" style="color:red;font-size:14px;display:none">Wrong password</p></div>
+<div id="adminPanel" style="display:none"><div class="admin-header"><div><h3>✏️ Catalogue Editor</h3><div style="font-size:12px;color:#ccc">Lavish Grooming Hub</div></div><div style="display:flex;gap:8px;align-items:center"><span id="adminCount">8 Services</span><button onclick="closeAdmin()">✕ Close</button></div></div><div class="admin-body"><div class="admin-note">👆 Tap <b>Name</b> or <b>Price</b> to edit. Tap <b>📷 Change Photo</b> to pick a new style photo.</div><div id="adminList"></div><div class="add-box"><h3>➕ Add New Service</h3><input id="newName" placeholder="Service name e.g. Knotless Braids"><input id="newPrice" placeholder="Price e.g. KES 2000/-"><input id="newImg" placeholder="Photo link — or tap Choose Photo below"><button onclick="openPicker(-1)" style="width:100%;padding:13px;border-radius:10px;background:#fff3c4;font-weight:800;margin-bottom:10px">📷 Choose Photo</button><label style="font-size:14px;display:block;margin-bottom:12px"><input type="checkbox" id="newPopular" style="width:auto"> ⭐ Make this Most Popular</label><button class="btn-gold" style="width:100%;padding:14px;font-size:16px" onclick="addService()">+ Add Service</button></div><textarea id="exportBox" style="display:none;height:120px;margin-top:14px" readonly></textarea></div><div class="admin-footer"><button onclick="exportServices()" style="background:#000;color:#fff">📋 Export Code</button><button onclick="resetServices()" style="background:#ffe6e6">Reset</button><button onclick="closeAdmin()" style="background:#eee">Close</button></div></div>
 </div></div>
-
-<script>
-const PHONE = "254742672222";
-const ADMIN_PASSWORD = "2222";
-const DEFAULT_SERVICES = [
-  {name:"Tyla Braids / Bone Straight Braids", price:"KES 1600/-", img:"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80", popular:true},
-  {name:"Microtwists", price:"KES 3500/-", img:"https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=80"},
-  {name:"Human Hair Sisterlocks", price:"KES 1600/-", img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80"},
-  {name:"Lavish Nails", price:"KES 800/-", img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"},
-  {name:"Makeup + Lashes", price:"KES 1000/-", img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&q=80"},
-  {name:"Dread Retouch", price:"Book Now", img:"https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80"},
-  {name:"Loose Braids", price:"KES 1900/-", img:"https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=600&q=80"},
-  {name:"Havana Curls", price:"KES 1800/-", img:"https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80"},
-];
-let services = JSON.parse(localStorage.getItem('lavish_services') || 'null') || [...DEFAULT_SERVICES];
-let currentService = "General Booking";
-function saveServices(){ localStorage.setItem('lavish_services', JSON.stringify(services)); renderServices(); renderAdminList(); }
-function renderServices(){
-  const grid=document.getElementById('serviceGrid'); grid.innerHTML='';
-  services.forEach(s=>{ grid.innerHTML+=`<div class="card">${s.popular?'<span class="badge">MOST POPULAR</span>':''}<img src="${s.img}"><h3>${s.name}</h3><p>${s.price}</p><button onclick="openBooking('${s.name.replace(/'/g,"\\'")}')">Book Now</button></div>`; });
-}
-function renderAdminList(){
-  const el=document.getElementById('adminList'); el.innerHTML='';
-  services.forEach((s,i)=>{
-    el.innerHTML+=`<div class="admin-row"><img src="${s.img}"><input value="${s.name}" onchange="services[${i}].name=this.value;saveServices()"><input value="${s.price}" onchange="services[${i}].price=this.value;saveServices()"><button onclick="services[${i}].popular=!services[${i}].popular;saveServices()">${s.popular?'⭐':'☆'}</button><button onclick="services.splice(${i},1);saveServices()" style="background:#ffdddd">🗑️</button></div>`;
-  });
-}
-function addService(){
-  const name=document.getElementById('newName').value.trim();
-  const price=document.getElementById('newPrice').value.trim()||"Book Now";
-  const img=document.getElementById('newImg').value.trim()||"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80";
-  if(!name) return alert("Enter service name");
-  services.push({name,price,img,popular:document.getElementById('newPopular').checked});
-  document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; document.getElementById('newImg').value='';
-  saveServices();
-}
-function exportServices(){
-  const box=document.getElementById('exportBox'); box.style.display='block';
-  box.value="const DEFAULT_SERVICES = "+JSON.stringify(services,null,2)+";";
-  box.select(); document.execCommand('copy'); alert("Copied! Paste this over DEFAULT_SERVICES to make it live for everyone.");
-}
-function resetServices(){ if(confirm("Reset to original catalogue?")){ services=[...DEFAULT_SERVICES]; saveServices(); } }
-function openAdmin(){ document.getElementById('adminModal').classList.add('open'); document.getElementById('adminLogin').style.display='block'; document.getElementById('adminPanel').style.display='none'; }
-function closeAdmin(){ document.getElementById('adminModal').classList.remove('open'); }
-function checkAdmin(){
-  if(document.getElementById('adminPass').value===ADMIN_PASSWORD){
-    document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').style.display='block'; renderAdminList();
-  } else { document.getElementById('adminError').style.display='block'; }
-}
-// SECRET CLICK TRIGGERS - 3 QUICK CLICKS
-function makeSecretTrigger(id){
-  let clicks=0, timer=null;
-  document.getElementById(id).addEventListener('click', ()=>{
-    clicks++;
-    clearTimeout(timer);
-    timer=setTimeout(()=>{ clicks=0; }, 1200);
-    if(clicks>=3){ clicks=0; openAdmin(); }
-  });
-}
-makeSecretTrigger('secretLogo');
-makeSecretTrigger('secretTraining');
-document.addEventListener('keydown',e=>{ if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='e'){ e.preventDefault(); openAdmin(); } });
-if(new URLSearchParams(location.search).get('admin')!==null){ openAdmin(); }
-document.getElementById('adminPass')?.addEventListener('keydown',e=>{ if(e.key==='Enter') checkAdmin(); });
-function openBooking(name){ currentService=name; document.getElementById('modalTitle').innerText="Book: "+name; document.getElementById('modal').classList.add('open'); }
-function openCourse(name){ currentService=name; document.getElementById('modalTitle').innerText="Enquire: "+name; document.getElementById('modal').classList.add('open'); }
-function closeModal(){ document.getElementById('modal').classList.remove('open'); }
-function bookWhatsApp(service){ openBooking(service); }
-function sendBooking(){
-  const name=document.getElementById('custName').value||"Customer";
-  const date=document.getElementById('custDate').value||"Flexible";
-  const time=document.getElementById('custTime').value;
-  const msg=`Hi Lavish Grooming Hub! 👋\n\nI want to book: ${currentService}\nName: ${name}\nDate: ${date}\nTime: ${time}\n\nPlease confirm availability.`;
-  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,'_blank');
-}
-function scrollGal(dir){ document.getElementById('gTrack').scrollBy({left:dir*220,behavior:'smooth'}); }
+<div class="modal" id="pickerModal" style="z-index:400"><div class="modal-box" style="max-width:600px"><h3>📷 Choose a Style Photo</h3><div class="picker-tabs" id="pickerTabs"></div><div class="picker-grid" id="pickerGrid"></div><label style="display:block;background:#000;color:#fff;text-align:center;padding:14px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:14px">📱 Upload From Phone<input type="file" id="pickerUpload" accept="image/*" style="display:none"></label><button style="width:100%;background:#eee;padding:12px;border-radius:10px;margin-top:12px" onclick="closePicker()">Cancel</button></div></div><script>
+const PHONE="254742672222";const ADMIN_PASSWORD="2222";
+const STYLE_PHOTOS={"Braids":["https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80","https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=600&q=80","https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80","https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80"],"Twists / Locs":["https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80","https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80","https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=80"],"Nails":["https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80","https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600&q=80","https://images.unsplash.com/photo-1607779097040-26e1b7e5e602?w=600&q=80"],"Makeup & Lashes":["https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&q=80","https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80","https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=80"],"Dreads":["https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=80","https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80"]};
+const DEFAULT_SERVICES=[{name:"Tyla Braids / Bone Straight Braids",price:"KES 1600/-",img:"https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&q=80",popular:true},{name:"Microtwists",price:"KES 3500/-",img:"https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600&q=80"},{name:"Human Hair Sisterlocks",price:"KES 1600/-",img:"https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80"},{name:"Lavish Nails",price:"KES 800/-",img:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80"},{name:"Makeup + Lashes",price:"KES 1000/-",img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600&q=80"},{name:"Dread Retouch",price:"Book Now",img:"https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&q=80"},{name:"Loose Braids",price:"KES 1900/-",img:"https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=600&q=80"},{name:"Havana Curls",price:"KES 1800/-",img:"https://images.unsplash.com/photo-1595959183082-7b570b7e08e2?w=600&q=80"}];
+let services=JSON.parse(localStorage.getItem('lavish_services')||'null')||[...DEFAULT_SERVICES];let currentService="General Booking";let pickerForIndex=-1;let pickerCategory="Braids";
+function saveServices(){localStorage.setItem('lavish_services',JSON.stringify(services));renderServices();renderAdminList();}
+function renderServices(){const g=document.getElementById('serviceGrid');g.innerHTML='';services.forEach(s=>{g.innerHTML+=`<div class="card">${s.popular?'<span class="badge">MOST POPULAR</span>':''}<img src="${s.img}"><h3>${s.name}</h3><p>${s.price}</p><button onclick="openBooking('${s.name.replace(/'/g,"\\'")}')">Book Now</button></div>`;});}
+function renderAdminList(){const el=document.getElementById('adminList');el.innerHTML='';document.getElementById('adminCount').innerText=services.length+" Services";services.forEach((s,i)=>{el.innerHTML+=`<div class="edit-card"><div class="edit-top"><img src="${s.img}"><div class="edit-fields"><label>Service Name</label><input value="${s.name}" onchange="services[${i}].name=this.value;saveServices()"><label>Price</label><input value="${s.price}" onchange="services[${i}].price=this.value;saveServices()"></div></div><div class="edit-actions"><button class="btn-photo" onclick="openPicker(${i})">📷 Change Photo</button><button class="${s.popular?'btn-pop-on':'btn-pop-off'}" onclick="services[${i}].popular=!services[${i}].popular;saveServices()">${s.popular?'⭐ Popular':'☆ Popular'}</button><button class="btn-del" onclick="if(confirm('Delete ${s.name}?')){services.splice(${i},1);saveServices()}">🗑️</button></div></div>`;});}
+function openPicker(i){pickerForIndex=i;document.getElementById('pickerModal').classList.add('open');renderPickerTabs();renderPickerGrid();}
+function closePicker(){document.getElementById('pickerModal').classList.remove('open');}
+function renderPickerTabs(){const t=document.getElementById('pickerTabs');t.innerHTML='';Object.keys(STYLE_PHOTOS).forEach(c=>{t.innerHTML+=`<button class="${c===pickerCategory?'on':''}" onclick="pickerCategory='${c}';renderPickerTabs();renderPickerGrid()">${c}</button>`;});}
+function renderPickerGrid(){const g=document.getElementById('pickerGrid');g.innerHTML='';STYLE_PHOTOS[pickerCategory].forEach(src=>{g.innerHTML+=`<img src="${src}" onclick="choosePhoto('${src}')">`;});}
+function choosePhoto(src){if(pickerForIndex===-1){document.getElementById('newImg').value=src;alert("Photo chosen! Now tap + Add Service");}else{services[pickerForIndex].img=src;saveServices();}closePicker();}
+document.getElementById('pickerUpload').addEventListener('change',function(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=function(ev){if(pickerForIndex===-1){document.getElementById('newImg').value=ev.target.result;alert("Photo uploaded! Now tap + Add Service");}else{services[pickerForIndex].img=ev.target.result;saveServices();}closePicker();};r.readAsDataURL(f);});
+function addService(){const n=document.getElementById('newName').value.trim();const p=document.getElementById('newPrice').value.trim()||"Book Now";const im=document.getElementById('newImg').value.trim()||"https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=600&q=80";if(!n)return alert("Enter service name");services.push({name:n,price:p,img:im,popular:document.getElementById('newPopular').checked});document.getElementById('newName').value='';document.getElementById('newPrice').value='';document.getElementById('newImg').value='';saveServices();}
+function exportServices(){const b=document.getElementById('exportBox');b.style.display='block';b.value="const DEFAULT_SERVICES = "+JSON.stringify(services,null,2)+";";b.select();document.execCommand('copy');alert("Copied! Paste this over DEFAULT_SERVICES to make it live for everyone.");}
+function resetServices(){if(confirm("Reset to original catalogue?")){services=[...DEFAULT_SERVICES];saveServices();}}
+function openAdmin(){document.getElementById('adminModal').classList.add('open');document.getElementById('adminLogin').style.display='block';document.getElementById('adminPanel').style.display='none';}
+function closeAdmin(){document.getElementById('adminModal').classList.remove('open');}
+function checkAdmin(){if(document.getElementById('adminPass').value===ADMIN_PASSWORD){document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderAdminList();}else{document.getElementById('adminError').style.display='block';}}
+function makeSecretTrigger(id){let c=0,t=null;document.getElementById(id).addEventListener('click',()=>{c++;clearTimeout(t);t=setTimeout(()=>{c=0;},1200);if(c>=3){c=0;openAdmin();}});}
+makeSecretTrigger('secretLogo');makeSecretTrigger('secretTraining');
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='e'){e.preventDefault();openAdmin();}});
+if(new URLSearchParams(location.search).get('admin')!==null){openAdmin();}
+document.getElementById('adminPass')?.addEventListener('keydown',e=>{if(e.key==='Enter')checkAdmin();});
+function openBooking(n){currentService=n;document.getElementById('modalTitle').innerText="Book: "+n;document.getElementById('modal').classList.add('open');}
+function openCourse(n){currentService=n;document.getElementById('modalTitle').innerText="Enquire: "+n;document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function bookWhatsApp(s){openBooking(s);}
+function sendBooking(){const n=document.getElementById('custName').value||"Customer";const d=document.getElementById('custDate').value||"Flexible";const t=document.getElementById('custTime').value;const m=`Hi Lavish Grooming Hub! 👋\n\nI want to book: ${currentService}\nName: ${n}\nDate: ${d}\nTime: ${t}\n\nPlease confirm availability.`;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(m)}`,'_blank');}
+function scrollGal(dir){document.getElementById('gTrack').scrollBy({left:dir*220,behavior:'smooth'});}
 renderServices();
 </script>
 </body>
-  </html>
+</html>
