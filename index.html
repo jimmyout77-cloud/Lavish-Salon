@@ -1,92 +1,760 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LAVISH — Luxury Salon Nairobi</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;background:#faf6ef}h1,h2{font-family:'Cormorant Garamond',serif}header{position:sticky;top:0;z-index:50;background:#0e0e0e;color:#fff;display:flex;justify-content:space-between;padding:14px 20px}nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}.btn{background:#c9a24b;color:#111;border:0;padding:12px 20px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn.green{background:#25D366;color:#fff}.hero{min-height:480px;display:flex;align-items:center;color:#fff;background:#000 url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=80') center/cover}.hero>div{background:rgba(0,0,0,.6);padding:32px;border-radius:18px;margin:20px;max-width:700px}.hero h1{font-size:50px;line-height:.95;margin:0}.wrap{max-width:1100px;margin:auto;padding:24px 16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.card{background:#fff;border:1px solid #e8ddc8;border-radius:18px;overflow:hidden}.card img{width:100%;height:200px;object-fit:cover}.card .p{padding:16px}input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0}label{font-size:13px;font-weight:600}.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:99;padding:14px}.modal.open{display:flex}.box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto}footer{background:#0e0e0e;color:#ddd;padding:28px;text-align:center}#syncStatus{font-size:12px;color:#0a7a2a;font-weight:700}</style>
-</head><body>
-<header><div id="logo" style="font-family:'Cormorant Garamond',serif;font-size:28px;letter-spacing:5px;cursor:pointer">LAVISH<span style="color:#c9a24b">.</span></div><nav><a href="#home">Home</a><a href="#services">Services</a><a href="#catalogue">Catalogue</a><a href="#book">Book</a><a href="#contact">Contact</a></nav></header>
-<section class="hero"><div><h1>Where Beauty<br>Meets Luxury.</h1><p>We Speak Quality. Nairobi CBD • Sonalux House, Moi Avenue • Mon-Sat 6am-9pm, Sun 9am-6pm</p><p id="syncStatus">● Connecting to live Lavish cloud...</p><a class="btn" href="#book">Book Appointment →</a> <a class="btn green" href="https://wa.me/254742672222?text=Hi%20LAVISH" target="_blank">WhatsApp +254 742 672 222</a></div></section>
-<div class="wrap">
-<section id="services"><h2>Services — LIVE from Cloud</h2><input id="svcSearch" placeholder="Search..." oninput="render()"><select id="svcCat" onchange="render()"><option value="">All</option><option>Hair</option><option>Braiding</option><option>Nails</option><option>Makeup</option><option>Facial</option></select><div class="grid" id="svcGrid"><p>Loading live catalogue...</p></div></section>
-<section id="catalogue"><h2>Catalogue — LIVE from Cloud</h2><div class="grid" id="catGrid"></div></section>
-<section id="book"><h2>Book — WhatsApp + Cloud Booking</h2><div class="card"><div class="p"><label>Service</label><select id="bService"></select><label>Date</label><input type="date" id="bDate"><label>Time</label><select id="bTime"></select><label>Full Name</label><input id="bName" placeholder="Full name"><label>Phone</label><input id="bPhone" placeholder="+254..."><button class="btn" onclick="confirmBooking()" style="width:100%">Confirm on WhatsApp + Save to Cloud</button><div id="bookResult"></div></div></div></section>
-<section id="contact"><h2>Contact</h2><p>📞 <a href="tel:+254742672222">+254 742 672 222</a> • 💬 <a href="https://wa.me/254742672222" target="_blank">WhatsApp</a> • 📍 Sonalux House, Moi Avenue, Nairobi CBD</p></section>
-</div>
-<footer>LAVISH. © 2026 • Tap logo 4x for Admin • Live Cloud Sync</footer>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavish Grooming Hub Salons | Nairobi</title>
+<meta name="description" content="Experience luxury grooming and beauty services at Lavish Grooming Hub Salons, Sonalux House, Moi Avenue, Nairobi.">
 
-<div class="modal" id="pinModal"><div class="box"><h2>LAVISH.</h2><h3>Administrator Access</h3><p>Enter PIN set in Firebase. First time: create admin in Firebase Console → Authentication → Add User, or use setup below.</p><input type="password" id="pinInput" placeholder="Admin PIN"><button class="btn" onclick="doLogin()" style="width:100%">Enter</button><button class="btn" onclick="closePin()" style="width:100%;background:#ddd;margin-top:8px">Cancel</button><p id="pinErr" style="color:#a00"></p><hr><p><b>First Setup:</b> Set PIN (hashed with SHA-256, stored in Firestore, never in code)</p><input id="setupPin" placeholder="Set new PIN"><button class="btn" onclick="setupPin()" style="width:100%;background:#111;color:#fff">Set PIN in Cloud</button></div></div>
-
-<div class="modal" id="adminModal"><div class="box" style="max-width:880px"><h2>Admin — Live Cloud Editor</h2><p id="adminStats"></p><button class="btn" onclick="logoutAdmin()">Logout</button><hr><h3>Add / Edit — Saves to REAL Website for ALL customers</h3><input id="eName" placeholder="Name"><textarea id="eDesc" placeholder="Description"></textarea><select id="eCat"><option>Hair</option><option>Braiding</option><option>Nails</option><option>Makeup</option><option>Facial</option></select><input id="ePrice" type="number" placeholder="Price KSh"><input id="eDur" placeholder="Duration"><label>Upload Real Photo — saves to Firebase Storage (visible to all customers)</label><input type="file" id="eImg" accept="image/*"><img id="ePreview" style="width:100%;height:180px;object-fit:cover;display:none"><p id="uploadStatus"></p><select id="eStatus"><option value="published">Published</option><option value="draft">Draft</option></select><button class="btn" onclick="saveItem()">Save to Cloud → Updates Every Customer Phone</button><button class="btn" onclick="resetForm()" style="background:#ddd">Clear</button><hr><div id="adminList"></div><button class="btn" onclick="closeAdmin()">Back to Website</button></div></div>
-
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,onSnapshot,addDoc,updateDoc,deleteDoc,doc,getDoc,setDoc,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-
-// ==== PASTE YOUR FIREBASE CONFIG HERE ====
-const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_ID",
-  appId: "PASTE_APP_ID"
-};
-// ============================================
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const storage = getStorage(app);
-const WA = "254742672222";
-let items = [], editId=null, pendingImageFile=null;
-let esc = s => String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function sha(s){let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-
-// LIVE SYNC: any owner edit instantly updates EVERY customer phone
-onSnapshot(collection(db,"catalogue"), snap=>{
-  items = snap.docs.map(d=>({id:d.id,...d.data()}));
-  document.getElementById('syncStatus').textContent = "● LIVE — Connected to Lavish Cloud • "+items.filter(i=>i.status=='published').length+" items live";
-  render(); renderAdmin();
-});
-function render(){
-  let q=(document.getElementById('svcSearch').value||'').toLowerCase(), c=document.getElementById('svcCat').value;
-  let list = items.filter(i=>i.status=='published' && (!q||i.name.toLowerCase().includes(q)) && (!c||i.cat==c));
-  let html = list.map(s=>`<div class="card"><img src="${esc(s.img)}" loading="lazy"><div class="p"><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><p><b>KSh ${Number(s.price).toLocaleString()}</b> • ${esc(s.dur)}</p><button class="btn" onclick="bookService('${s.id}')">Book on WhatsApp</button></div></div>`).join('')||'<p>No live items yet. Owner: add items in Admin.</p>';
-  document.getElementById('svcGrid').innerHTML=html; document.getElementById('catGrid').innerHTML=html;
-  document.getElementById('bService').innerHTML = items.filter(i=>i.status=='published').map(s=>`<option value="${s.id}">${esc(s.name)} — KSh ${s.price}</option>`).join('');
+<style>
+:root {
+  --black: #11100e;
+  --gold: #c9a45c;
+  --cream: #f7f2e9;
+  --white: #ffffff;
+  --muted: #b8b1a5;
 }
-window.render=render;
-window.bookService=(id)=>{document.getElementById('bService').value=id;document.getElementById('book').scrollIntoView({behavior:'smooth'});updateTimes();}
-function updateTimes(){let times=['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];document.getElementById('bTime').innerHTML=times.map(t=>`<option>${t}</option>`).join('')} updateTimes();
-window.confirmBooking=async()=>{
-  let svc=items.find(i=>i.id==document.getElementById('bService').value), name=document.getElementById('bName').value.trim(), phone=document.getElementById('bPhone').value.trim(), date=document.getElementById('bDate').value, time=document.getElementById('bTime').value;
-  if(!svc||!name||phone.length<9||!date) return alert('Complete service, name, phone, date');
-  let bk={service:svc.name,price:svc.price,date,time,name,phone,status:'Pending WhatsApp',createdAt:Date.now()};
-  let refDoc = await addDoc(collection(db,"bookings"), bk); // saves to CLOUD, owner sees it
-  let text=`Hi LAVISH, I want to book:%0AService: ${encodeURIComponent(svc.name)} (KSh ${svc.price})%0ADate: ${date}%0ATime: ${time}%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ARef: ${refDoc.id}%0APlease confirm.`;
-  document.getElementById('bookResult').innerHTML=`<p style="color:green"><b>Saved to Cloud + WhatsApp</b><br>Ref: ${refDoc.id}<br><a class="btn green" href="https://wa.me/${WA}?text=${text}" target="_blank">Send on WhatsApp to +254 742 672 222 →</a></p>`;
-  window.open(`https://wa.me/${WA}?text=${text}`,'_blank');
-};
-// ADMIN
-let taps=[],lastTap=0;document.getElementById('logo').addEventListener('click',()=>{let now=Date.now();if(now-lastTap>2000)taps=[];lastTap=now;taps.push(now);if(taps.length>=4){taps=[];document.getElementById('pinModal').classList.add('open')}});
-window.closePin=()=>document.getElementById('pinModal').classList.remove('open');
-window.setupPin=async()=>{let p=document.getElementById('setupPin').value;if(p.length<4)return alert('PIN 4+ digits');let existing=await getDoc(doc(db,"admin","pin"));if(existing.exists()&&!confirm('PIN exists. Overwrite?'))return;await setDoc(doc(db,"admin","pin"),{hash:await sha(p)});alert('PIN saved in Cloud (hashed). Now login.');};
-window.doLogin=async()=>{let p=document.getElementById('pinInput').value;let snap=await getDoc(doc(db,"admin","pin"));if(!snap.exists())return document.getElementById('pinErr').textContent='No PIN yet. Set PIN below first.';if(await sha(p)!==snap.data().hash){document.getElementById('pinErr').textContent='Incorrect PIN';return}sessionStorage.setItem('lavish_admin','1');document.getElementById('pinModal').classList.remove('open');document.getElementById('adminModal').classList.add('open');renderAdmin();};
-window.logoutAdmin=()=>{sessionStorage.removeItem('lavish_admin');document.getElementById('adminModal').classList.remove('open');};
-window.closeAdmin=()=>document.getElementById('adminModal').classList.remove('open');
-window.renderAdmin=()=>{document.getElementById('adminStats').innerHTML=`Live items: ${items.length}`;document.getElementById('adminList').innerHTML=items.map(x=>`<div style="display:flex;gap:10px;border:1px solid #eee;padding:8px;border-radius:10px;margin:6px 0"><img src="${esc(x.img)}" style="width:60px;height:50px;object-fit:cover"><div style="flex:1"><b>${esc(x.name)}</b><br>KSh ${x.price} • ${x.status}</div><button onclick="editItem('${x.id}')">Edit</button><button onclick="deleteItem('${x.id}')">Delete</button></div>`).join('');};
-window.editItem=(id)=>{let x=items.find(v=>v.id==id);editId=id;document.getElementById('eName').value=x.name;document.getElementById('eDesc').value=x.desc;document.getElementById('eCat').value=x.cat;document.getElementById('ePrice').value=x.price;document.getElementById('eDur').value=x.dur;document.getElementById('eStatus').value=x.status;document.getElementById('ePreview').src=x.img;document.getElementById('ePreview').style.display='block';};
-window.deleteItem=async(id)=>{if(!confirm('Delete?'))return;await deleteDoc(doc(db,"catalogue",id));};
-document.getElementById('eImg').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Only images');if(f.size>5*1024*1024)return alert('Max 5MB');pendingImageFile=f;let r=new FileReader();r.onload=ev=>{document.getElementById('ePreview').src=ev.target.result;document.getElementById('ePreview').style.display='block'};r.readAsDataURL(f);});
-window.resetForm=()=>{editId=null;pendingImageFile=null;['eName','eDesc','ePrice','eDur'].forEach(id=>document.getElementById(id).value='');document.getElementById('ePreview').style.display='none';};
-window.saveItem=async()=>{
-  if(sessionStorage.getItem('lavish_admin')!='1')return alert('Login required');
-  let name=document.getElementById('eName').value.trim(),desc=document.getElementById('eDesc').value.trim(),price=+document.getElementById('ePrice').value;
-  if(!name||!desc||!price)return alert('Name, desc, price required');
-  let img=document.getElementById('ePreview').src||'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=800&q=80';
-  if(pendingImageFile){document.getElementById('uploadStatus').textContent='Uploading image to Cloud...';let sref=ref(storage,'catalogue/'+Date.now()+'-'+pendingImageFile.name);await uploadBytes(sref,pendingImageFile);img=await getDownloadURL(sref);document.getElementById('uploadStatus').textContent='Image saved to Cloud ✓';}
-  let obj={name,desc,cat:document.getElementById('eCat').value,price,dur:document.getElementById('eDur').value||'—',img,status:document.getElementById('eStatus').value,updatedAt:Date.now()};
-  if(editId) await updateDoc(doc(db,"catalogue",editId),obj); else await addDoc(collection(db,"catalogue"),obj);
-  alert('Saved to Cloud! Every customer phone updates instantly.'); resetForm();
-};
-document.getElementById('bDate').min=new Date().toISOString().slice(0,10);
-</script></body></html>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--black);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  background: var(--black);
+  color: var(--white);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  display: block;
+  color: var(--white);
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: normal;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  color: var(--white);
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+section {
+  padding: 75px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  color: var(--black);
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: #777;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--black);
+  padding: 13px 25px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #e0bd78;
+  transform: translateY(-2px);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  background: white;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+
+footer {
+  background: var(--black);
+  color: var(--white);
+  text-align: center;
+  padding: 35px 15px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    padding: 20px 0 5px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  nav a {
+    padding: 5px 0;
+  }
+
+  section {
+    padding: 55px 0;
+  }
+
+  .section-title h2 {
+    font-size: 26px;
+  }
+}
+</style>
+</head>
+<body>
+  
+<header>
+  <div class="container header-inner">
+    <a href="#home" class="logo" id="lavishLogo">
+      LAVISH
+      <span>GROOMING HUB SALONS</span>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()">MENU ☰</button>
+
+    <nav id="mainNav">
+      <a href="#home" onclick="closeMenu()">Home</a>
+      <a href="#about" onclick="closeMenu()">About</a>
+      <a href="#services" onclick="closeMenu()">Services</a>
+      <a href="#gallery" onclick="closeMenu()">Gallery</a>
+      <a href="#booking" onclick="closeMenu()">Book Appointment</a>
+      <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" style="background:linear-gradient(120deg,#11100e,#302719);color:white;text-align:center;padding:110px 20px;">
+  <div class="container">
+    <p style="color:#c9a45c;letter-spacing:5px;margin-bottom:18px;">
+      WELCOME TO LAVISH
+    </p>
+
+    <h1 style="font-size:clamp(38px,7vw,75px);line-height:1.1;margin-bottom:20px;">
+      LOOK GOOD.<br>
+      FEEL LAVISH.
+    </h1>
+
+    <p style="max-width:650px;margin:0 auto 30px;color:#ddd;">
+      Experience grooming, beauty and personal care in a stylish and welcoming environment.
+    </p>
+
+    <a href="#booking" class="btn">BOOK YOUR APPOINTMENT</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>About Lavish</h2>
+      <p>Where style meets excellence</p>
+    </div>
+
+    <div style="max-width:850px;margin:auto;text-align:center;">
+      <p>
+        Welcome to Lavish Grooming Hub Salons, a destination for grooming,
+        beauty and personal care. We believe everyone deserves to look
+        and feel their best.
+      </p>
+
+      <p style="margin-top:18px;">
+        Our goal is to provide a comfortable experience, quality service
+        and attention to detail every time you visit.
+      </p>
+
+      <p style="margin-top:18px;color:#98743a;font-weight:bold;">
+        Find us at Sonalux House, Moi Avenue, Nairobi, Kenya.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="background:#eee7da;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Explore our grooming and beauty services</p>
+    </div>
+
+    <div id="servicesList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;">
+
+      <div style="background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;">
+        <h3>Hair Styling</h3>
+        <p>Professional hair styling and grooming.</p>
+      </div>
+
+      <div style="background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;">
+        <h3>Haircuts</h3>
+        <p>Fresh cuts and neat finishing.</p>
+      </div>
+
+      <div style="background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;">
+        <h3>Braiding</h3>
+        <p>Beautiful braid styles for different occasions.</p>
+      </div>
+
+      <div style="background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;">
+        <h3>Nail Care</h3>
+        <p>Neat and beautiful nail care services.</p>
+      </div>
+
+      <div style="background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;">
+        <h3>Facial Care</h3>
+        <p>Personal care and facial treatments.</p>
+      </div>
+
+      <div style="background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;">
+        <h3>Beauty Services</h3>
+        <p>Beauty services to complete your look.</p>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:25px;color:#777;font-size:13px;">
+      Service descriptions are starter examples and can be updated with the salon's confirmed service list.
+    </p>
+  </div>
+        </section>
+        
+<section id="gallery" style="background:#11100e;color:white;">
+  <div class="container">
+    <div class="section-title">
+      <h2 style="color:#c9a45c;">Our Gallery</h2>
+      <p style="color:#ddd;">A glimpse of the Lavish experience</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;">
+
+      <div style="height:250px;background:#29251e;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+        <p style="color:#c9a45c;">Hair Styling Photo</p>
+      </div>
+
+      <div style="height:250px;background:#29251e;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+        <p style="color:#c9a45c;">Haircut Photo</p>
+      </div>
+
+      <div style="height:250px;background:#29251e;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+        <p style="color:#c9a45c;">Beauty Photo</p>
+      </div>
+
+      <div style="height:250px;background:#29251e;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+        <p style="color:#c9a45c;">Nail Care Photo</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="container">
+    <div class="section-title">
+      <h2>Book an Appointment</h2>
+      <p>Send us your appointment request</p>
+    </div>
+
+    <div style="max-width:650px;margin:auto;background:white;padding:30px;box-shadow:0 5px 25px rgba(0,0,0,0.08);">
+
+      <form id="bookingForm" onsubmit="sendBooking(event)">
+
+        <div class="form-group">
+          <label for="customerName">Your Name</label>
+          <input type="text" id="customerName" required placeholder="Enter your name">
+        </div>
+
+        <div class="form-group">
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" required placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-group">
+          <label for="customerService">Choose a Service</label>
+          <select id="customerService" required>
+            <option value="">Select a service</option>
+            <option>Hair Styling</option>
+            <option>Haircuts</option>
+            <option>Braiding</option>
+            <option>Nail Care</option>
+            <option>Facial Care</option>
+            <option>Beauty Services</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingDate">Preferred Date</label>
+          <input type="date" id="bookingDate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingTime">Preferred Time</label>
+          <input type="time" id="bookingTime" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bookingMessage">Additional Message</label>
+          <textarea id="bookingMessage" rows="4" placeholder="Any extra information?"></textarea>
+        </div>
+
+        <button type="submit" class="btn" style="width:100%;">
+          SEND BOOKING REQUEST
+        </button>
+
+      </form>
+
+      <p style="font-size:12px;color:#777;margin-top:15px;text-align:center;">
+        Your booking request will open in WhatsApp for you to send.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background:#eee7da;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact Lavish</h2>
+      <p>We look forward to welcoming you</p>
+    </div>
+
+    <div style="max-width:700px;margin:auto;text-align:center;">
+
+      <h3 style="margin-bottom:12px;">Lavish Grooming Hub Salons</h3>
+
+      <p style="margin-bottom:12px;">
+        Sonalux House, Moi Avenue,<br>
+        Nairobi, Kenya
+      </p>
+
+      <p style="margin-bottom:20px;">
+        Contact us to confirm available services and appointments.
+      </p>
+
+      <a href="https://www.google.com/maps/search/?api=1&query=Sonalux+House+Moi+Avenue+Nairobi+Kenya"
+         target="_blank"
+         rel="noopener"
+         class="btn">
+        GET DIRECTIONS
+      </a>
+
+    </div>
+  </div>
+    </section>
+    
+<footer>
+  <h3 style="color:#c9a45c;letter-spacing:3px;margin-bottom:10px;">
+    LAVISH GROOMING HUB SALONS
+  </h3>
+  <p>Sonalux House, Moi Avenue, Nairobi, Kenya</p>
+  <p style="margin-top:12px;">© 2026 Lavish Grooming Hub Salons. All rights reserved.</p>
+</footer>
+
+<div id="adminLogin" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:2000;align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;padding:30px;width:100%;max-width:400px;text-align:center;">
+    <h2 style="margin-bottom:15px;">Admin Login</h2>
+    <p style="margin-bottom:15px;">Enter your administrator PIN.</p>
+
+    <input type="password" id="adminPin" placeholder="Enter PIN"
+      style="width:100%;padding:13px;margin-bottom:15px;border:1px solid #ccc;">
+
+    <button class="btn" onclick="loginAdmin()" style="width:100%;">LOGIN</button>
+
+    <button onclick="closeAdminLogin()"
+      style="margin-top:15px;background:none;border:none;cursor:pointer;">
+      Cancel
+    </button>
+
+    <p id="loginError" style="color:red;margin-top:10px;"></p>
+  </div>
+</div>
+
+<div id="adminDashboard" style="display:none;position:fixed;inset:0;background:#f7f2e9;z-index:2100;overflow-y:auto;padding:20px;">
+  <div style="max-width:900px;margin:auto;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px;">
+      <h2>Lavish Admin Dashboard</h2>
+      <button class="btn" onclick="logoutAdmin()">LOG OUT</button>
+    </div>
+
+    <div style="background:white;padding:25px;margin-bottom:20px;">
+      <h3 style="margin-bottom:15px;">Edit Services Catalogue</h3>
+
+      <div class="form-group">
+        <label for="editServiceName">Service Name</label>
+        <input id="editServiceName" type="text" placeholder="Enter service name">
+      </div>
+
+      <div class="form-group">
+        <label for="editServiceDescription">Description</label>
+        <textarea id="editServiceDescription" rows="3" placeholder="Enter service description"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="editServicePrice">Price (KSh)</label>
+        <input id="editServicePrice" type="number" min="0" placeholder="Enter price">
+      </div>
+
+      <button class="btn" onclick="addService()">ADD SERVICE</button>
+
+      <div id="adminServicesList" style="margin-top:25px;"></div>
+    </div>
+
+    <div style="background:white;padding:25px;margin-bottom:20px;">
+      <h3 style="margin-bottom:12px;">WhatsApp Booking Number</h3>
+      <p style="font-size:13px;color:#777;margin-bottom:15px;">
+        Enter the salon's confirmed WhatsApp number with country code, without the + sign.
+      </p>
+
+      <div class="form-group">
+        <label for="adminWhatsApp">WhatsApp Number</label>
+        <input id="adminWhatsApp" type="tel" placeholder="Example: 2547XXXXXXXX">
+      </div>
+
+      <button class="btn" onclick="saveWhatsApp()">SAVE NUMBER</button>
+      <p id="whatsappStatus" style="margin-top:10px;"></p>
+    </div>
+
+    <div style="background:#fff;padding:20px;">
+      <h3>Important</h3>
+      <p style="font-size:13px;color:#777;">
+        This dashboard is a simple browser-based editor. It is not a secure,
+        multi-user business management system. The PIN is visible in the
+        website code, so do not use this version for confidential business data.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("mainNav").classList.toggle("active");
+}
+
+function closeMenu() {
+  document.getElementById("mainNav").classList.remove("active");
+}
+
+let logoClicks = 0;
+let logoClickTimer;
+
+document.getElementById("lavishLogo").addEventListener("click", function(event) {
+  event.preventDefault();
+  logoClicks++;
+
+  clearTimeout(logoClickTimer);
+
+  logoClickTimer = setTimeout(function() {
+    logoClicks = 0;
+  }, 1500);
+
+  if (logoClicks >= 4) {
+    logoClicks = 0;
+    document.getElementById("adminLogin").style.display = "flex";
+    document.getElementById("adminPin").value = "";
+    document.getElementById("loginError").textContent = "";
+  }
+});
+
+function closeAdminLogin() {
+  document.getElementById("adminLogin").style.display = "none";
+}
+
+function loginAdmin() {
+  const pin = document.getElementById("adminPin").value;
+
+  if (pin === "2222") {
+    closeAdminLogin();
+    document.getElementById("adminDashboard").style.display = "block";
+    displayAdminServices();
+
+    const savedNumber = localStorage.getItem("lavishWhatsApp") || "";
+    document.getElementById("adminWhatsApp").value = savedNumber;
+  } else {
+    document.getElementById("loginError").textContent = "Incorrect PIN. Try again.";
+  }
+}
+
+function logoutAdmin() {
+  document.getElementById("adminDashboard").style.display = "none";
+}
+
+let lavishServices = JSON.parse(localStorage.getItem("lavishServices") || "null") || [
+  {name:"Hair Styling",description:"Professional hair styling and grooming.",price:""},
+  {name:"Haircuts",description:"Fresh cuts and neat finishing.",price:""},
+  {name:"Braiding",description:"Beautiful braid styles.",price:""},
+  {name:"Nail Care",description:"Neat and beautiful nail care.",price:""},
+  {name:"Facial Care",description:"Personal care and facial treatments.",price:""},
+  {name:"Beauty Services",description:"Beauty services to complete your look.",price:""}
+];
+
+function saveServices() {
+  localStorage.setItem("lavishServices", JSON.stringify(lavishServices));
+}
+
+function addService() {
+  const name = document.getElementById("editServiceName").value.trim();
+  const description = document.getElementById("editServiceDescription").value.trim();
+  const price = document.getElementById("editServicePrice").value.trim();
+
+  if (!name || !description) {
+    alert("Please enter a service name and description.");
+    return;
+  }
+
+  lavishServices.push({name, description, price});
+  saveServices();
+  displayServices();
+  displayAdminServices();
+
+  document.getElementById("editServiceName").value = "";
+  document.getElementById("editServiceDescription").value = "";
+  document.getElementById("editServicePrice").value = "";
+}
+
+function displayServices() {
+  const list = document.getElementById("servicesList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  lavishServices.forEach(function(service) {
+    const card = document.createElement("div");
+    card.style.cssText = "background:white;padding:25px;text-align:center;border-bottom:3px solid #c9a45c;";
+
+    const heading = document.createElement("h3");
+    heading.textContent = service.name;
+
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    card.appendChild(heading);
+    card.appendChild(description);
+
+    if (service.price !== "") {
+      const price = document.createElement("p");
+      price.style.cssText = "margin-top:10px;font-weight:bold;color:#98743a;";
+      price.textContent = "KSh " + service.price;
+      card.appendChild(price);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+function displayAdminServices() {
+  const list = document.getElementById("adminServicesList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  lavishServices.forEach(function(service, index) {
+    const item = document.createElement("div");
+    item.style.cssText = "border-top:1px solid #ddd;padding:15px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;";
+
+    const details = document.createElement("div");
+    const heading = document.createElement("strong");
+    heading.textContent = service.name;
+
+    const description = document.createElement("p");
+    description.textContent = service.description;
+
+    const price = document.createElement("p");
+    price.textContent = service.price === "" ? "Price not set" : "KSh " + service.price;
+
+    details.appendChild(heading);
+    details.appendChild(description);
+    details.appendChild(price);
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "DELETE";
+    removeButton.style.cssText = "padding:9px 13px;background:#8b2525;color:white;border:0;cursor:pointer;";
+    removeButton.onclick = function() {
+      if (confirm("Delete this service?")) {
+        lavishServices.splice(index, 1);
+        saveServices();
+        displayServices();
+        displayAdminServices();
+      }
+    };
+
+    item.appendChild(details);
+    item.appendChild(removeButton);
+    list.appendChild(item);
+  });
+}
+
+function saveWhatsApp() {
+  const number = document.getElementById("adminWhatsApp").value.replace(/\D/g, "");
+
+  if (!number) {
+    alert("Please enter a WhatsApp number.");
+    return;
+  }
+
+  localStorage.setItem("lavishWhatsApp", number);
+  document.getElementById("whatsappStatus").textContent = "WhatsApp number saved.";
+}
+
+function sendBooking(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
+  const service = document.getElementById("customerService").value;
+  const date = document.getElementById("bookingDate").value;
+  const time = document.getElementById("bookingTime").value;
+  const message = document.getElementById("bookingMessage").value.trim();
+
+  const whatsapp = localStorage.getItem("lavishWhatsApp");
+
+  if (!whatsapp) {
+    alert("The salon WhatsApp number has not been configured yet.");
+    return;
+  }
+
+  const bookingText =
+    "Hello Lavish Grooming Hub Salons. I would like to request an appointment.\n\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Service: " + service + "\n" +
+    "Preferred date: " + date + "\n" +
+    "Preferred time: " + time + "\n" +
+    "Message: " + message;
+
+  const url = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(bookingText);
+  window.open(url, "_blank");
+}
+
+displayServices();
+          </script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const dateInput = document.getElementById("bookingDate");
+
+  if (dateInput) {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    dateInput.min = year + "-" + month + "-" + day;
+  }
+
+  displayServices();
+});
+
+</script>
+
+</body>
+</html>
